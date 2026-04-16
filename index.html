@@ -5,11 +5,23 @@
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בית לרגש | טיפול רגשי לנשים</title>
+<meta name="description" content="בית לרגש — טיפול רגשי לנשים, אבני החושן, תרפיית המימדים, NLP וטיפול בקלפים. מרחב בטוח לצמיחה וריפוי.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap">
 <style>
 :root{--cream:#f5f0f7;--cream2:#ede5f2;--plum:#6b3f7a;--plum2:#4a2857;--gold:#c9a84c;--gold2:#a8893a;--dark:#1e1025;--text:#3d2050;--muted:#7a5a8a;--line:rgba(107,63,122,0.18);--white:#fdf9ff}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+/* ── Performance: סקשנים מחוץ למסך לא מרונדרים ── */
+section, .pcard, .svc-card, .testimonial-card{content-visibility:auto;contain-intrinsic-size:1px 500px}
+/* ── Performance: תמונות עצלות עם aspect-ratio ── */
+img{max-width:100%;height:auto}
+.pcard-img img{aspect-ratio:1/1;object-fit:cover}
+/* ── Accessibility: כיבוי אנימציות למשתמשים שמעדיפים זה ── */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
+}
 body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
 body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(107,63,122,0.05),transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(201,168,76,0.04),transparent 60%);pointer-events:none;z-index:0}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:center;background:#fdf9ff;border-bottom:2px solid rgba(107,63,122,0.15)}
@@ -215,13 +227,28 @@ footer nav a:hover{color:var(--gold)}
 @media(max-width:480px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}.pcard-body{padding:.85rem}}
 
 </style>
-  <!-- PayPal SDK -->
-  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=ILS&locale=he_IL" data-namespace="paypal_sdk"></script>
-  <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    (function(){ try { emailjs.init({ publicKey: 'wkWFjmfTUoKMFi8f1' }); } catch(e) { console.warn('emailjs init failed', e); } })();
-  </script>
+<script>
+// Lazy EmailJS — נטען רק בפעם הראשונה שצריך לשלוח ליד
+(function(){
+  let emailjsLoadPromise = null;
+  window.ensureEmailJS = function(){
+    if(window.emailjs && window.emailjs.send) return Promise.resolve(window.emailjs);
+    if(emailjsLoadPromise) return emailjsLoadPromise;
+    emailjsLoadPromise = new Promise(function(resolve, reject){
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+      s.async = true;
+      s.onload = function(){
+        try { emailjs.init({ publicKey: 'wkWFjmfTUoKMFi8f1' }); } catch(e) {}
+        resolve(window.emailjs);
+      };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return emailjsLoadPromise;
+  };
+})();
+</script>
 </head>
 <body>
 
@@ -286,57 +313,180 @@ footer nav a:hover{color:var(--gold)}
 
 <div class="divider">✦</div>
 
-<section id="soul-map" style="padding:6rem 6%;background:#1a0d2e;position:relative;overflow:hidden;z-index:1;">
+<section id="soul-map" style="padding:6rem 6%;background:radial-gradient(ellipse at 50% 50%, #2a1540 0%, #1a0d2e 60%, #130823 100%);position:relative;overflow:hidden;z-index:1;">
   <canvas id="soulCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
   <div style="position:relative;z-index:2;max-width:700px;margin:0 auto;text-align:center;">
-    <div style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:1rem;">✦ חוויה אינטראקטיבית ✦</div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:#f5f0f7;margin-bottom:0.5rem;">מפת <em style="font-style:italic;color:#c9a84c;">הנשמה</em></h2>
-    <p style="color:rgba(245,240,247,0.45);font-size:0.88rem;margin-bottom:2.5rem;">לחצי על נקודה זוהרת בגוף — וגלי מה הנשמה שלך אומרת</p>
+    <div style="font-size:0.7rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:0.8rem;"><span style="display:inline-block;width:24px;height:1px;background:rgba(201,168,76,0.4)"></span>חוויה אינטראקטיבית<span style="display:inline-block;width:24px;height:1px;background:rgba(201,168,76,0.4)"></span></div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:300;color:#f5f0f7;margin-bottom:0.5rem;">מפת <em style="font-style:italic;color:#c9a84c;">הנשמה</em></h2>
+    <p style="color:rgba(245,240,247,0.5);font-size:0.92rem;margin-bottom:3rem;font-family:'Cormorant Garamond',serif;font-style:italic;">לחצי על אור זוהר — וגלי מה הנשמה שלך לוחשת לך</p>
 
-    <div style="position:relative;display:inline-block;width:200px;max-width:100%;">
-      <svg id="soulBody" viewBox="0 0 200 450" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
-        <!-- גוף -->
-        <ellipse cx="100" cy="52" rx="32" ry="36" fill="rgba(107,63,122,0.35)" stroke="rgba(201,168,76,0.4)" stroke-width="1.2"/>
-        <rect x="92" y="86" width="16" height="20" rx="4" fill="rgba(107,63,122,0.35)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-        <path d="M55 105 Q65 95 100 97 Q135 95 145 105 L152 210 Q144 220 100 222 Q56 220 48 210 Z" fill="rgba(107,63,122,0.25)" stroke="rgba(201,168,76,0.35)" stroke-width="1.2"/>
-        <path d="M55 110 Q35 145 30 185 Q28 205 35 215" stroke="rgba(201,168,76,0.3)" stroke-width="9" stroke-linecap="round" fill="none"/>
-        <path d="M145 110 Q165 145 170 185 Q172 205 165 215" stroke="rgba(201,168,76,0.3)" stroke-width="9" stroke-linecap="round" fill="none"/>
-        <path d="M62 218 Q68 260 64 310 L60 385 Q63 402 74 406 L88 408 Q93 392 95 345 Q99 318 100 314 Q101 318 105 345 L107 408 Q119 408 126 406 L140 385 L136 310 Q130 260 138 218 Z" fill="rgba(107,63,122,0.25)" stroke="rgba(201,168,76,0.3)" stroke-width="1.2"/>
+    <style>
+      .chakra-group{cursor:pointer;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);transform-box:fill-box;transform-origin:center}
+      .chakra-group:hover{transform:scale(1.15)}
+      .chakra-group:hover .chakra-halo{opacity:0.6}
+      .chakra-group:hover .chakra-glow{opacity:1}
+      .chakra-pulse{transform-origin:center;transform-box:fill-box;animation:chakraPulse 3s ease-in-out infinite}
+      .chakra-pulse-2{transform-origin:center;transform-box:fill-box;animation:chakraPulse 3s ease-in-out infinite 1.5s}
+      @keyframes chakraPulse{0%,100%{opacity:0.35;transform:scale(1)}50%{opacity:0.75;transform:scale(1.15)}}
+      .soul-label{font-size:0.68rem;letter-spacing:0.15em;font-family:'Jost',sans-serif;white-space:nowrap;transition:all 0.3s;opacity:0.7}
+      .soul-label:hover{opacity:1;letter-spacing:0.2em}
+      .soul-label-line{height:1px;transition:all 0.3s;opacity:0.4}
+      .soul-label-wrap:hover .soul-label-line{width:50px !important;opacity:0.8}
+      .soul-label-wrap{cursor:pointer}
+      @keyframes bodyBreathe{0%,100%{opacity:0.95}50%{opacity:1}}
+      .soul-body{animation:bodyBreathe 5s ease-in-out infinite}
+      .svg-label{transition:opacity 0.3s;opacity:0.85}
+      .svg-label:hover{opacity:1}
+      .svg-label:hover text{font-weight:500}
+    </style>
 
-        <!-- נקודות לחיצה — גדולות וברורות -->
-        <circle cx="100" cy="15" r="18" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-crown')" style="cursor:pointer;"/>
-        <circle cx="100" cy="15" r="7" fill="rgba(201,168,76,0.6)" onclick="onSoulClick('sp-crown')" style="cursor:pointer;"/>
+    <div style="position:relative;display:inline-block;width:100%;max-width:420px;">
+      <svg id="soulBody" viewBox="-80 -10 440 540" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" class="soul-body">
+        <defs>
+          <!-- גרדיאנט לגוף -->
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(201,168,76,0.12)"/>
+            <stop offset="50%" stop-color="rgba(107,63,122,0.18)"/>
+            <stop offset="100%" stop-color="rgba(107,63,122,0.08)"/>
+          </linearGradient>
+          <!-- גרדיאנט לשיער -->
+          <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(62,30,85,0.9)"/>
+            <stop offset="100%" stop-color="rgba(42,20,60,0.6)"/>
+          </linearGradient>
+          <!-- הילה זוהרת לצ'אקרה -->
+          <radialGradient id="glowCrown"><stop offset="0%" stop-color="#ffd966" stop-opacity="0.8"/><stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowThroat"><stop offset="0%" stop-color="#6bc0e6" stop-opacity="0.8"/><stop offset="100%" stop-color="#6bc0e6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowHeart"><stop offset="0%" stop-color="#ff6b98" stop-opacity="0.8"/><stop offset="100%" stop-color="#dc5078" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowSolar"><stop offset="0%" stop-color="#ffde5c" stop-opacity="0.8"/><stop offset="100%" stop-color="#ffd23c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowBelly"><stop offset="0%" stop-color="#ff9a4d" stop-opacity="0.8"/><stop offset="100%" stop-color="#ff8c32" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glowRoot"><stop offset="0%" stop-color="#e15555" stop-opacity="0.8"/><stop offset="100%" stop-color="#b43c3c" stop-opacity="0"/></radialGradient>
+          <!-- פילטר זוהר רך -->
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+        </defs>
 
-        <circle cx="100" cy="93" r="16" fill="rgba(107,192,230,0.08)" stroke="rgba(107,192,230,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-throat')" style="cursor:pointer;"/>
-        <circle cx="100" cy="93" r="6" fill="rgba(107,192,230,0.65)" onclick="onSoulClick('sp-throat')" style="cursor:pointer;"/>
+        <!-- שיער ארוך מאחור -->
+        <path d="M100 55 Q85 80 82 130 Q78 200 86 290 Q90 340 100 380 L105 395 L110 380 Q115 340 117 290 Q119 240 120 200 M180 55 Q195 80 198 130 Q202 200 194 290 Q190 340 180 380 L175 395 L170 380 Q165 340 163 290 Q161 240 160 200"
+              fill="url(#hairGrad)" stroke="rgba(62,30,85,0.5)" stroke-width="0.5" opacity="0.55"/>
 
-        <circle cx="88" cy="138" r="17" fill="rgba(220,80,120,0.08)" stroke="rgba(220,80,120,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-heart')" style="cursor:pointer;"/>
-        <circle cx="88" cy="138" r="7" fill="rgba(220,80,120,0.65)" onclick="onSoulClick('sp-heart')" style="cursor:pointer;"/>
+        <!-- ראש אלגנטי -->
+        <ellipse cx="140" cy="55" rx="30" ry="36" fill="url(#bodyGrad)" stroke="rgba(201,168,76,0.55)" stroke-width="1"/>
+        <!-- רמז לתווי פנים (עדין מאוד) -->
+        <path d="M128 62 Q130 64 132 62 M148 62 Q150 64 152 62" stroke="rgba(201,168,76,0.3)" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+        <path d="M134 75 Q140 78 146 75" stroke="rgba(201,168,76,0.25)" stroke-width="0.7" stroke-linecap="round" fill="none"/>
 
-        <circle cx="100" cy="172" r="16" fill="rgba(255,210,60,0.08)" stroke="rgba(255,210,60,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-solar')" style="cursor:pointer;"/>
-        <circle cx="100" cy="172" r="6" fill="rgba(255,210,60,0.65)" onclick="onSoulClick('sp-solar')" style="cursor:pointer;"/>
+        <!-- צוואר עדין -->
+        <path d="M130 88 Q130 95 128 104 L152 104 Q150 95 150 88" fill="url(#bodyGrad)" stroke="rgba(201,168,76,0.4)" stroke-width="0.9"/>
 
-        <circle cx="100" cy="205" r="15" fill="rgba(255,140,50,0.08)" stroke="rgba(255,140,50,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-belly')" style="cursor:pointer;"/>
-        <circle cx="100" cy="205" r="5.5" fill="rgba(255,140,50,0.65)" onclick="onSoulClick('sp-belly')" style="cursor:pointer;"/>
+        <!-- כתפיים וגוף עליון (עם קימורי אישה) -->
+        <path d="M128 104 Q95 108 78 128 Q72 145 78 170 L86 215 Q92 228 105 235 Q108 238 108 248 Q108 260 103 275 L100 340 Q100 365 104 390 L115 410 Q125 414 135 412 Q140 408 142 395 L142 310 L142 395 Q144 408 149 412 Q159 414 169 410 L180 390 Q184 365 184 340 L181 275 Q176 260 176 248 Q176 238 179 235 Q192 228 198 215 L206 170 Q212 145 206 128 Q189 108 156 104 Q143 102 128 104 Z"
+              fill="url(#bodyGrad)" stroke="rgba(201,168,76,0.55)" stroke-width="1.1"/>
 
-        <circle cx="100" cy="255" r="16" fill="rgba(180,60,60,0.08)" stroke="rgba(180,60,60,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-root')" style="cursor:pointer;"/>
-        <circle cx="100" cy="255" r="7" fill="rgba(180,60,60,0.65)" onclick="onSoulClick('sp-root')" style="cursor:pointer;"/>
+        <!-- זרועות זורמות -->
+        <path d="M78 135 Q60 165 54 210 Q52 240 58 265 Q62 275 68 280" stroke="rgba(201,168,76,0.45)" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.75"/>
+        <path d="M202 135 Q220 165 226 210 Q228 240 222 265 Q218 275 212 280" stroke="rgba(201,168,76,0.45)" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.75"/>
+
+        <!-- מותניים צרות (נשיות) — נתפסת מהצורה הראשית עם העקומות -->
+
+        <!-- רגליים אלגנטיות (סימון עדין של חיבור) -->
+        <path d="M142 395 Q141 430 140 470" stroke="rgba(201,168,76,0.25)" stroke-width="0.6" fill="none"/>
+
+        <!-- ═══ נקודות הצ'אקרה ═══ -->
+
+        <!-- CROWN · כתר -->
+        <g class="chakra-group" onclick="onSoulClick('sp-crown')">
+          <circle class="chakra-glow" cx="140" cy="22" r="28" fill="url(#glowCrown)" opacity="0.5" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="22" r="14" fill="none" stroke="rgba(201,168,76,0.6)" stroke-width="1"/>
+          <circle class="chakra-halo chakra-pulse-2" cx="140" cy="22" r="20" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="0.8"/>
+          <circle cx="140" cy="22" r="8" fill="rgba(255,217,102,0.9)"/>
+          <circle cx="140" cy="22" r="4" fill="#fff4d6"/>
+        </g>
+
+        <!-- THROAT · גרון -->
+        <g class="chakra-group" onclick="onSoulClick('sp-throat')">
+          <circle class="chakra-glow" cx="140" cy="100" r="24" fill="url(#glowThroat)" opacity="0.5" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="100" r="12" fill="none" stroke="rgba(107,192,230,0.6)" stroke-width="1"/>
+          <circle cx="140" cy="100" r="7" fill="rgba(107,192,230,0.9)"/>
+          <circle cx="140" cy="100" r="3.5" fill="#d6f0ff"/>
+        </g>
+
+        <!-- HEART · לב -->
+        <g class="chakra-group" onclick="onSoulClick('sp-heart')">
+          <circle class="chakra-glow" cx="140" cy="155" r="32" fill="url(#glowHeart)" opacity="0.55" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="155" r="14" fill="none" stroke="rgba(220,80,120,0.6)" stroke-width="1"/>
+          <circle class="chakra-halo chakra-pulse-2" cx="140" cy="155" r="20" fill="none" stroke="rgba(220,80,120,0.35)" stroke-width="0.8"/>
+          <circle cx="140" cy="155" r="8" fill="rgba(255,107,152,0.9)"/>
+          <circle cx="140" cy="155" r="4" fill="#ffd6e4"/>
+        </g>
+
+        <!-- SOLAR · מקלעת השמש -->
+        <g class="chakra-group" onclick="onSoulClick('sp-solar')">
+          <circle class="chakra-glow" cx="140" cy="200" r="26" fill="url(#glowSolar)" opacity="0.5" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="200" r="13" fill="none" stroke="rgba(255,222,92,0.55)" stroke-width="1"/>
+          <circle cx="140" cy="200" r="7" fill="rgba(255,222,92,0.9)"/>
+          <circle cx="140" cy="200" r="3.5" fill="#fffad6"/>
+        </g>
+
+        <!-- BELLY · בטן (סקרל) -->
+        <g class="chakra-group" onclick="onSoulClick('sp-belly')">
+          <circle class="chakra-glow" cx="140" cy="245" r="26" fill="url(#glowBelly)" opacity="0.5" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="245" r="13" fill="none" stroke="rgba(255,154,77,0.55)" stroke-width="1"/>
+          <circle cx="140" cy="245" r="7" fill="rgba(255,154,77,0.9)"/>
+          <circle cx="140" cy="245" r="3.5" fill="#ffe6d0"/>
+        </g>
+
+        <!-- ROOT · שורש -->
+        <g class="chakra-group" onclick="onSoulClick('sp-root')">
+          <circle class="chakra-glow" cx="140" cy="300" r="28" fill="url(#glowRoot)" opacity="0.5" filter="url(#soft)"/>
+          <circle class="chakra-halo chakra-pulse" cx="140" cy="300" r="14" fill="none" stroke="rgba(225,85,85,0.55)" stroke-width="1"/>
+          <circle class="chakra-halo chakra-pulse-2" cx="140" cy="300" r="20" fill="none" stroke="rgba(225,85,85,0.3)" stroke-width="0.8"/>
+          <circle cx="140" cy="300" r="8" fill="rgba(225,85,85,0.9)"/>
+          <circle cx="140" cy="300" r="4" fill="#ffd6d6"/>
+        </g>
+
+        <!-- ═══ תוויות בתוך ה-SVG ═══ -->
+        <!-- ימין: כתר, גרון, לב -->
+        <g class="svg-label" onclick="onSoulClick('sp-crown')" style="cursor:pointer">
+          <line x1="155" y1="22" x2="195" y2="22" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/>
+          <text x="205" y="22" fill="rgba(201,168,76,0.9)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="start">כתר</text>
+        </g>
+        <g class="svg-label" onclick="onSoulClick('sp-throat')" style="cursor:pointer">
+          <line x1="153" y1="100" x2="195" y2="100" stroke="rgba(107,192,230,0.5)" stroke-width="0.8"/>
+          <text x="205" y="100" fill="rgba(107,192,230,0.9)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="start">גרון</text>
+        </g>
+        <g class="svg-label" onclick="onSoulClick('sp-heart')" style="cursor:pointer">
+          <line x1="154" y1="155" x2="195" y2="155" stroke="rgba(220,80,120,0.5)" stroke-width="0.8"/>
+          <text x="205" y="155" fill="rgba(220,80,120,0.95)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="start">לב</text>
+        </g>
+
+        <!-- שמאל: מקלעת, בטן, שורש -->
+        <g class="svg-label" onclick="onSoulClick('sp-solar')" style="cursor:pointer">
+          <line x1="126" y1="200" x2="85" y2="200" stroke="rgba(255,222,92,0.5)" stroke-width="0.8"/>
+          <text x="75" y="200" fill="rgba(255,222,92,0.9)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="end">מקלעת השמש</text>
+        </g>
+        <g class="svg-label" onclick="onSoulClick('sp-belly')" style="cursor:pointer">
+          <line x1="126" y1="245" x2="85" y2="245" stroke="rgba(255,154,77,0.5)" stroke-width="0.8"/>
+          <text x="75" y="245" fill="rgba(255,154,77,0.95)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="end">בטן</text>
+        </g>
+        <g class="svg-label" onclick="onSoulClick('sp-root')" style="cursor:pointer">
+          <line x1="125" y1="300" x2="85" y2="300" stroke="rgba(225,85,85,0.5)" stroke-width="0.8"/>
+          <text x="75" y="300" fill="rgba(225,85,85,0.95)" font-family="Jost,sans-serif" font-size="14" letter-spacing="1.5" dominant-baseline="middle" text-anchor="end">שורש</text>
+        </g>
       </svg>
-
-      <!-- תוויות -->
-      <div style="position:absolute;top:5px;right:-80px;font-size:0.62rem;color:rgba(201,168,76,0.6);letter-spacing:0.08em;white-space:nowrap;">— כתר</div>
-      <div style="position:absolute;top:80px;right:-80px;font-size:0.62rem;color:rgba(107,192,230,0.6);letter-spacing:0.08em;white-space:nowrap;">— גרון</div>
-      <div style="position:absolute;top:125px;right:-75px;font-size:0.62rem;color:rgba(220,80,120,0.6);letter-spacing:0.08em;white-space:nowrap;">— לב</div>
-      <div style="position:absolute;top:160px;left:-85px;font-size:0.62rem;color:rgba(255,210,60,0.6);letter-spacing:0.08em;white-space:nowrap;">מקלעת —</div>
-      <div style="position:absolute;top:192px;left:-70px;font-size:0.62rem;color:rgba(255,140,50,0.6);letter-spacing:0.08em;white-space:nowrap;">בטן —</div>
-      <div style="position:absolute;top:243px;left:-75px;font-size:0.62rem;color:rgba(180,60,60,0.6);letter-spacing:0.08em;white-space:nowrap;">שורש —</div>
     </div>
 
-    <!-- הודעה -->
-    <div id="soulMessage" style="margin-top:2.5rem;min-height:130px;padding:0 1rem;opacity:0;transition:opacity 0.5s;text-align:center;">
-      <div id="soulMsgIcon" style="font-size:2.2rem;margin-bottom:0.6rem;"></div>
-      <div id="soulMsgTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:0.5rem;"></div>
-      <div id="soulMsgText" style="font-family:'Jost',sans-serif;font-size:0.85rem;color:rgba(245,240,247,0.6);line-height:1.85;max-width:420px;margin:0 auto;"></div>
+    <!-- הודעה מתחת -->
+    <div id="soulMessage" style="margin-top:3rem;min-height:140px;padding:0 1rem;opacity:0;transition:opacity 0.6s;text-align:center;">
+      <div id="soulMsgIcon" style="font-size:2.4rem;margin-bottom:0.7rem;"></div>
+      <div id="soulMsgTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:0.6rem;font-style:italic;"></div>
+      <div id="soulMsgText" style="font-family:'Jost',sans-serif;font-size:0.88rem;color:rgba(245,240,247,0.65);line-height:1.85;max-width:440px;margin:0 auto;"></div>
+    </div>
+
+    <!-- רמז קטן בתחתית -->
+    <div style="margin-top:2rem;font-size:0.7rem;letter-spacing:0.2em;color:rgba(245,240,247,0.25);font-family:'Jost',sans-serif;">
+      ✦ לחצי על האור כדי לצלול פנימה ✦
     </div>
   </div>
 </section>
@@ -739,22 +889,22 @@ document.addEventListener('DOMContentLoaded',()=>updateCartUI());
     <button class="ftab" onclick="filterShop('course',this)">קורסים (1)</button>
   </div>
   <div class="shop-body"><div class="shop-grid" id="shopGrid">
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shina.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שינה טובה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה המשלבת אמטיסט, אבן ירח ולברדוריט — אבנות הידועות בסגולותיהן להרגעת מערכת העצבים ועידוד שינה עמוקה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('שינה טובה',120,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/izun.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💛</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לאיזון גוף נפש</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה מקיפה לכל מרכזי האנרגיה. קוורץ שקוף לניקוי, ירקן לאיזון, אמטיסט לרוחניות — הרמוניה בין גוף נפש ורוח.</div><div class="pcard-price">₪220</div><button class="pcard-btn" onclick="addToCart('לאיזון גוף נפש',220,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/kaas.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">😤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כעס</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס שחור לספיגת אנרגיות שליליות, אגט כחול להרגעה, רודוניט לסליחה ושחרור. לעיבוד כעסים והמרתם לאנרגיה בונה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('כעס',120,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shefa.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌿</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שפע והצלחה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ציטרין "אבן הסוחר" להצלחה, אוונטורין ירוק למזל, עין הנמר לביטחון בעסקים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('שפע והצלחה',80,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/energy.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">⚡</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כח מרץ ואנרגיה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">קרנליאן "אבן האש" למוטיבציה, רובי לכוח החיים, טורמלין אדום לאנרגיה ועוצמה.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כח מרץ ואנרגיה',80,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/joints.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🦴</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כאבי פרקים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מלכית כחולה להפחתת דלקת, לאפיס לשיכוך כאב, אמזוניט להרגעת מתחים בגוף.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כאבי פרקים',80,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bp.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🩺</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">יתר לחץ-דם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ג'ייד ירוק לאיזון הלב, לבנדר ג'ייד להרגעה, אוניקס כחול לוויסות לחץ.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('יתר לחץ-דם',100,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/birth.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌸</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לידה קלה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן ירח לאנרגיה הנשית, מונגה למניעת כאב, רוז קוורץ לאהבה ורוגע. מלווה את תהליך הלידה.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('לידה קלה',100,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/diet.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🥗</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">דיאטה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוונטורין ירוק לאיזון מטבולי, ציטרין נגד אכילה רגשית, אפטיט כחול-ירוק לדיכוי תיאבון.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('דיאטה',100,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bitachon.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💪</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">ביטחון עצמי</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">עין הנמר לאמינות פנימית, ציטרין לחיוביות, קרנליאן לעוצמה אישית. מחזקות מרכז מקלעת השמש.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('ביטחון עצמי',80,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/ocd.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🧠</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">התמודדות עם OCD</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס לעצירת מחשבות טורדניות, לפיס לאזולי להרגעת הנפש, אמטיסט לאיזון מערכת העצבים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('התמודדות עם OCD',80,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/magen1.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✡️</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">מגן דוד אומנותי משובץ בטורקיז</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">טורקיז ידוע בסגולות הגנה, רפואה ואיזון אנרגטי. מחובר לשמים ולארץ, מגן על הלובש.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('מגן דוד אומנותי משובץ בטורקיז',520,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/cateye.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🔮</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">עין החתול קריזובריל במגן דוד</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן נדירה בעלת הגנה חזקה, מגינה מעין הרע ומחזקת את האינטואיציה.</div><div class="pcard-price">₪590</div><button class="pcard-btn" onclick="addToCart('עין החתול קריזובריל במגן דוד',590,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/pendant.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✨</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">תליון עם שם השם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">שמות קדושים עוטפים את הלובש באנרגיה אלוהית, מגינים מפני שליליות ומחזקים את הקשר הרוחני.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('תליון עם שם השם',520,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/bracelet.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📿</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">צמיד בריאות</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבני חן נבחרות בהתאמה אישית — לאנרגיה, הגנה, אהבה, פרנסה או שלווה.</div><div class="pcard-price">₪150</div><button class="pcard-btn" onclick="addToCart('צמיד בריאות',150,this)">🛒 הוסיפי לסל</button></div></div>
-    <div class="pcard" data-cat="course"><div class="pcard-img"><img src="img/course.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📚</div><div class="pcard-badge">קורס</div></div><div class="pcard-body"><div class="pcard-cat">קורס</div><div class="pcard-name">קורס מרתק ומקיף ללימוד קריסטלים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מאת ד"ר גילה גבריאלוב — זיהוי אבנות, שיטות אבחון, ריפוי פרקטי וטיהור אבנים. למטפלים ומתעניינים.</div><div class="pcard-price">₪7,724</div><button class="pcard-btn" onclick="addToCart('קורס לימוד קריסטלים',7724,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shina.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שינה טובה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה המשלבת אמטיסט, אבן ירח ולברדוריט — אבנות הידועות בסגולותיהן להרגעת מערכת העצבים ועידוד שינה עמוקה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('שינה טובה',120,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/izun.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💛</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לאיזון גוף נפש</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה מקיפה לכל מרכזי האנרגיה. קוורץ שקוף לניקוי, ירקן לאיזון, אמטיסט לרוחניות — הרמוניה בין גוף נפש ורוח.</div><div class="pcard-price">₪220</div><button class="pcard-btn" onclick="addToCart('לאיזון גוף נפש',220,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/kaas.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">😤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כעס</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס שחור לספיגת אנרגיות שליליות, אגט כחול להרגעה, רודוניט לסליחה ושחרור. לעיבוד כעסים והמרתם לאנרגיה בונה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('כעס',120,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shefa.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌿</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שפע והצלחה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ציטרין "אבן הסוחר" להצלחה, אוונטורין ירוק למזל, עין הנמר לביטחון בעסקים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('שפע והצלחה',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/energy.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">⚡</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כח מרץ ואנרגיה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">קרנליאן "אבן האש" למוטיבציה, רובי לכוח החיים, טורמלין אדום לאנרגיה ועוצמה.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כח מרץ ואנרגיה',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/joints.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🦴</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כאבי פרקים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מלכית כחולה להפחתת דלקת, לאפיס לשיכוך כאב, אמזוניט להרגעת מתחים בגוף.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כאבי פרקים',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bp.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🩺</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">יתר לחץ-דם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ג'ייד ירוק לאיזון הלב, לבנדר ג'ייד להרגעה, אוניקס כחול לוויסות לחץ.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('יתר לחץ-דם',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/birth.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌸</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לידה קלה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן ירח לאנרגיה הנשית, מונגה למניעת כאב, רוז קוורץ לאהבה ורוגע. מלווה את תהליך הלידה.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('לידה קלה',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/diet.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🥗</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">דיאטה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוונטורין ירוק לאיזון מטבולי, ציטרין נגד אכילה רגשית, אפטיט כחול-ירוק לדיכוי תיאבון.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('דיאטה',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bitachon.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💪</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">ביטחון עצמי</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">עין הנמר לאמינות פנימית, ציטרין לחיוביות, קרנליאן לעוצמה אישית. מחזקות מרכז מקלעת השמש.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('ביטחון עצמי',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/ocd.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🧠</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">התמודדות עם OCD</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס לעצירת מחשבות טורדניות, לפיס לאזולי להרגעת הנפש, אמטיסט לאיזון מערכת העצבים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('התמודדות עם OCD',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/magen1.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✡️</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">מגן דוד אומנותי משובץ בטורקיז</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">טורקיז ידוע בסגולות הגנה, רפואה ואיזון אנרגטי. מחובר לשמים ולארץ, מגן על הלובש.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('מגן דוד אומנותי משובץ בטורקיז',520,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/cateye.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🔮</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">עין החתול קריזובריל במגן דוד</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן נדירה בעלת הגנה חזקה, מגינה מעין הרע ומחזקת את האינטואיציה.</div><div class="pcard-price">₪590</div><button class="pcard-btn" onclick="addToCart('עין החתול קריזובריל במגן דוד',590,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/pendant.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✨</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">תליון עם שם השם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">שמות קדושים עוטפים את הלובש באנרגיה אלוהית, מגינים מפני שליליות ומחזקים את הקשר הרוחני.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('תליון עם שם השם',520,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/bracelet.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📿</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">צמיד בריאות</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבני חן נבחרות בהתאמה אישית — לאנרגיה, הגנה, אהבה, פרנסה או שלווה.</div><div class="pcard-price">₪150</div><button class="pcard-btn" onclick="addToCart('צמיד בריאות',150,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="course"><div class="pcard-img"><img src="img/course.jpg" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📚</div><div class="pcard-badge">קורס</div></div><div class="pcard-body"><div class="pcard-cat">קורס</div><div class="pcard-name">קורס מרתק ומקיף ללימוד קריסטלים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מאת ד"ר גילה גבריאלוב — זיהוי אבנות, שיטות אבחון, ריפוי פרקטי וטיהור אבנים. למטפלים ומתעניינים.</div><div class="pcard-price">₪7,724</div><button class="pcard-btn" onclick="addToCart('קורס לימוד קריסטלים',7724,this)">🛒 הוסיפי לסל</button></div></div>
   </div></div>
 </div>
 
@@ -1250,7 +1400,7 @@ function resizeSoulCanvas() {
 if(soulCanvas2) resizeSoulCanvas();
 window.addEventListener('resize', resizeSoulCanvas);
 
-function spawnParticlesAt(x, y, color) {
+let spawnParticlesAt = function(x, y, color) {
   const section = document.getElementById('soul-map');
   if(!section) return;
   const rect = section.getBoundingClientRect();
@@ -1269,9 +1419,25 @@ function spawnParticlesAt(x, y, color) {
       color: color,
     });
   }
+};
+
+let _soulVisible = false;
+let _soulRaf = null;
+const _soulSection = document.getElementById('soul-map');
+if(_soulSection && 'IntersectionObserver' in window) {
+  new IntersectionObserver(function(entries){
+    _soulVisible = entries[0].isIntersecting;
+    if(_soulVisible) scheduleSoulDraw();
+  }, {threshold:0.01}).observe(_soulSection);
+}
+
+function scheduleSoulDraw() {
+  if(_soulRaf) return;
+  _soulRaf = requestAnimationFrame(drawSoulParticles);
 }
 
 function drawSoulParticles() {
+  _soulRaf = null;
   if(!soulCtx || !soulCanvas2) return;
   soulCtx.clearRect(0, 0, soulCanvas2.width, soulCanvas2.height);
   soulParticles2 = soulParticles2.filter(p => p.life > 0);
@@ -1283,10 +1449,18 @@ function drawSoulParticles() {
     soulCtx.fillStyle = p.color + Math.floor(p.life*255).toString(16).padStart(2,'0');
     soulCtx.fill();
   });
-  requestAnimationFrame(drawSoulParticles);
+  // מריצים מסגרת נוספת רק אם יש חלקיקים חיים + הסקשן במסך
+  if(soulParticles2.length > 0 && _soulVisible) {
+    scheduleSoulDraw();
+  }
 }
-drawSoulParticles();
 
+// כשנוצרים חלקיקים חדשים דרך spawnParticlesAt — נתחיל לצייר
+const _origSpawn = spawnParticlesAt;
+spawnParticlesAt = function(x, y, color) {
+  _origSpawn(x, y, color);
+  if(_soulVisible) scheduleSoulDraw();
+};
 });
 
 </script>
@@ -1379,18 +1553,19 @@ function getRecommendation() {
 
 function sendEmailLead(name, phone, source, email) {
   if(!name || !phone || phone.length < 9) return;
-  try {
-    emailjs.send('service_szaqx49', 'template_6f84sub', {
-      from_name: name,
-      phone: phone,
-      source: source,
-      email: email || 'לא סופק',
-      name: name,
-      message: 'שם: ' + name + ' | טלפון: ' + phone + ' | מייל: ' + (email||'לא סופק') + ' | מקור: ' + source
-    });
-  } catch(e) {
-    console.log('emailjs error:', e);
-  }
+  if(!window.ensureEmailJS) return;
+  window.ensureEmailJS().then(function(emailjs){
+    try {
+      emailjs.send('service_szaqx49', 'template_6f84sub', {
+        from_name: name,
+        phone: phone,
+        source: source,
+        email: email || 'לא סופק',
+        name: name,
+        message: 'שם: ' + name + ' | טלפון: ' + phone + ' | מייל: ' + (email||'לא סופק') + ' | מקור: ' + source
+      });
+    } catch(e) {}
+  }).catch(function(){});
 }
 
 
