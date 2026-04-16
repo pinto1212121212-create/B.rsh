@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בית לרגש | טיפול רגשי לנשים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f0f7;--cream2:#ede5f2;--plum:#6b3f7a;--plum2:#4a2857;--gold:#c9a84c;--gold2:#a8893a;--dark:#1e1025;--text:#3d2050;--muted:#7a5a8a;--line:rgba(107,63,122,0.18);--white:#fdf9ff}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 60% at 20% 20%,rgba(107,63,122,0.05),transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,rgba(201,168,76,0.04),transparent 60%);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:center;background:#fdf9ff;border-bottom:2px solid rgba(107,63,122,0.15)}
+.nav-ham-btn{width:60px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:none;cursor:pointer;padding:0}
+.nav-ham-btn i{display:block;width:22px;height:3px;background:#4a2857;border-radius:2px}
+.logo-wrap{display:flex;flex-direction:column;align-items:flex-end}
+.logo-he{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--plum2)}
+.logo-en{font-size:0.55rem;letter-spacing:0.3em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.8rem;letter-spacing:0.08em;transition:color .2s}
+.nav-links a:hover{color:var(--plum)}
+.nav-cta{background:var(--plum);color:#fff;padding:.55rem 1.3rem;font-size:0.78rem;letter-spacing:0.1em;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--plum2)}
+.ham{display:flex;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:10px;z-index:10}
+.ham span{width:26px;height:2.5px;background:var(--plum);display:block;transition:all .3s;border-radius:2px}
+.ham:hover span{background:var(--gold)}.mob-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--dark);z-index:300;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 10%}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:rgba(245,240,247,.75);text-decoration:none;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.06);width:100%;transition:color .2s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-menu .mob-shop-btn{background:var(--gold);color:var(--dark);padding:.8rem 2rem;font-size:.82rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;margin-top:2rem;display:inline-block;text-align:center;width:auto}
+.mob-close{position:absolute;top:1.5rem;left:1.5rem;font-size:1.5rem;background:rgba(255,255,255,.08);border:none;color:rgba(255,255,255,.7);cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-links{display:none}
+.nav-cta{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 6% 5rem;position:relative}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%;max-width:1100px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;letter-spacing:.2em;color:var(--gold);border:1px solid rgba(201,168,76,.35);padding:.4rem 1rem;margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,4.2rem);font-weight:300;line-height:1.12;color:var(--plum2)}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-sub{font-size:.95rem;line-height:1.8;color:var(--muted);margin:1.5rem 0 2.5rem;max-width:420px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--dark);padding:.85rem 2rem;font-size:.82rem;letter-spacing:.12em;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-gold:hover{background:var(--gold2)}
+.btn-outline{border:1px solid var(--line);color:var(--muted);padding:.85rem 2rem;font-size:.82rem;letter-spacing:.12em;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-outline:hover{border-color:var(--plum);color:var(--plum)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-orb{width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(107,63,122,0.18),rgba(201,168,76,0.08) 60%,transparent);border:1px solid rgba(107,63,122,0.12);display:flex;align-items:center;justify-content:center;position:relative}
+.hero-orb::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(201,168,76,.1);animation:spin 20s linear infinite}
+.hero-orb-inner{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--plum);text-align:center;line-height:1.6;padding:2rem}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--plum);display:block}
+.stat-label{font-size:.7rem;letter-spacing:.15em;color:var(--muted)}
+.badge-women{display:inline-block;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:.68rem;letter-spacing:.18em;padding:.28rem .9rem;margin-bottom:1rem}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}.hero{padding-top:7rem}}
+.divider{text-align:center;padding:2rem;color:var(--gold);font-size:1rem;letter-spacing:.5rem}
+section{padding:6rem 6%;position:relative}
+.sec-label{font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:300;color:var(--plum2);line-height:1.2;margin-bottom:3rem}
+.sec-title em{font-style:italic;color:var(--gold)}
+#services{background:var(--white)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--line)}
+.svc-card{background:var(--white);padding:2.5rem;cursor:pointer;transition:background .2s}
+.svc-card:hover{background:var(--cream)}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold);margin-bottom:1rem;letter-spacing:.15em}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--plum2);margin-bottom:.6rem}
+.svc-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
+.svc-toggle{font-size:.72rem;color:var(--gold);margin-top:1rem;cursor:pointer;letter-spacing:.1em}
+.svc-expand{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:.83rem;color:var(--text);line-height:1.8}
+.svc-expand.open{max-height:400px}
+.svc-expand p{margin-top:.8rem}
+.svc-expand strong{color:var(--plum);font-weight:500}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+/* SOUL MAP */
+#soul-map{background:#1a0d2e;padding:6rem 6%;position:relative;overflow:hidden;z-index:1}
+#soulCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#soul-map .sec-label{color:rgba(201,168,76,.6);text-align:center}
+#soul-map .sec-title{color:#f5f0f7;text-align:center}
+/* modal animations */
+@keyframes soulModalIn{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes symbolFloat{0%,100%{transform:translateY(0) scale(1) rotate(0deg)}50%{transform:translateY(-10px) scale(1.06) rotate(3deg)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.quote-section{text-align:center;padding:5rem 6%;background:var(--cream)}
+.quote-mark{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--gold);opacity:.3;line-height:.5;display:block;margin-bottom:1rem}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;font-style:italic;color:var(--plum2);max-width:680px;margin:0 auto;line-height:1.6}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:var(--white)}
+.about-text p{font-size:.9rem;line-height:1.9;color:var(--muted);margin-bottom:1.2rem}
+.about-visual{position:relative;display:flex;justify-content:center}
+.about-frame{width:280px;height:360px;border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center}
+.about-frame::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(201,168,76,.15)}
+.about-frame-inner{font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--plum);text-align:center;line-height:1.8;padding:2rem}
+@media(max-width:768px){#about{grid-template-columns:1fr}.about-visual{display:none}}
+#approach{background:var(--plum2)}
+#approach .sec-label{color:rgba(201,168,76,.6)}
+#approach .sec-title{color:var(--cream)}
+.approach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.approach-card{border-top:1px solid rgba(201,168,76,.25);padding-top:1.5rem}
+.approach-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:rgba(201,168,76,.25);display:block;margin-bottom:.5rem}
+.approach-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream);margin-bottom:.5rem}
+.approach-desc{font-size:.8rem;color:rgba(245,240,247,.55);line-height:1.7}
+@media(max-width:768px){.approach-grid{grid-template-columns:1fr 1fr}}
+#testimonials{background:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testi-card{padding:2rem;border:1px solid var(--line);position:relative}
+.testi-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(201,168,76,.2);position:absolute;top:.5rem;right:1rem;line-height:1}
+.testi-stars{color:var(--gold);font-size:.8rem;margin-bottom:1rem;letter-spacing:.1em}
+.testi-text{font-size:.85rem;line-height:1.8;color:var(--muted);font-style:italic;margin-bottom:1.2rem}
+.testi-name{font-weight:500;font-size:.8rem;color:var(--plum)}
+.testi-detail{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+@media(max-width:768px){.testi-grid{grid-template-columns:1fr}}
+.cta-section{text-align:center;padding:5rem 6%;background:linear-gradient(135deg,var(--plum2),var(--dark))}
+.cta-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:300;color:var(--cream);margin-bottom:.8rem}
+.cta-section p{color:rgba(245,240,247,.6);font-size:.85rem;margin-bottom:2rem}
+#contact{background:var(--plum2);display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+#contact .sec-title{color:var(--cream)}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem}
+.c-item{display:flex;gap:1rem;align-items:flex-start}
+.c-icon{font-size:1.2rem;margin-top:.1rem}
+.c-item h4{font-size:.75rem;letter-spacing:.15em;color:var(--gold);margin-bottom:.2rem;text-transform:uppercase}
+.c-item p{font-size:.85rem;color:rgba(245,240,247,.6)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.7rem;letter-spacing:.15em;color:rgba(201,168,76,.7);margin-bottom:.4rem;text-transform:uppercase}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--cream);padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;transition:border .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(201,168,76,.5)}
+.form-group textarea{height:110px;resize:none}
+.form-group select option{background:var(--plum2);color:var(--cream)}
+.btn-primary{background:var(--gold);color:var(--dark);padding:.9rem 2.5rem;font-size:.8rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s;width:100%}
+.btn-primary:hover{background:var(--gold2)}
+@media(max-width:768px){#contact{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+footer{background:var(--dark);padding:3rem 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold)}
+footer p{font-size:.75rem;color:rgba(245,240,247,.3);letter-spacing:.05em}
+footer nav ul{display:flex;gap:2rem;list-style:none}
+footer nav a{text-decoration:none;color:rgba(245,240,247,.4);font-size:.75rem;letter-spacing:.1em;transition:color .2s}
+footer nav a:hover{color:var(--gold)}
+.wa-float{position:fixed;bottom:2rem;left:2rem;background:#25d366;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:50;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* QUIZ */
+#quizOverlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:rgba(30,16,37,.65);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1.2rem}
+#quizOverlay.open{display:flex}
+.quiz-box{background:#fdf9ff;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 40px 80px rgba(30,16,37,.25);animation:fadeUp .35s ease both}
+.quiz-progress-bar{height:3px;background:#ede5f2}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,#c9a84c,#6b3f7a);transition:width .4s}
+.quiz-close{position:absolute;top:1rem;left:1.2rem;background:none;border:none;font-size:1rem;color:#7a5a8a;cursor:pointer;z-index:2}
+#qContent{padding:2.5rem 2rem}
+.quiz-box{background:linear-gradient(160deg,#fdf9ff 0%,#f5f0f7 100%) !important}
+.q-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--plum2);margin-bottom:.4rem;line-height:1.2;letter-spacing:.01em}
+.q-sub{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--muted);margin-bottom:1.8rem;line-height:1.6}
+.q-opts{display:flex;flex-direction:column;gap:.6rem}
+.q-opt{padding:1rem 1.4rem;border:1px solid rgba(107,63,122,.18);cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--plum2);transition:all .25s;text-align:right;background:#fff;letter-spacing:.02em;line-height:1.4;border-radius:2px}
+.q-opt:hover,.q-opt.sel{background:linear-gradient(135deg,var(--cream),var(--cream2));border-color:var(--plum);color:var(--plum2);padding-right:1.8rem}
+.q-next{margin-top:1.8rem;background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff;padding:1rem 2rem;font-size:.78rem;letter-spacing:.2em;border:none;cursor:pointer;font-family:'Jost',sans-serif;width:100%;transition:all .2s;text-transform:uppercase}
+.q-next:hover{opacity:.9}
+.q-rec{background:linear-gradient(135deg,var(--cream),var(--cream2));padding:1.5rem;margin-bottom:1.5rem;border-right:3px solid var(--gold)}
+.q-rec h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--plum2);margin-bottom:.5rem}
+.q-rec p{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;color:var(--muted);line-height:1.8}
+
+.pcard-desc{font-size:.72rem;color:var(--muted);line-height:1.6;margin-top:.5rem;display:none}
+.pcard-desc.open{display:block}
+.pcard-more{font-size:.7rem;color:var(--plum);cursor:pointer;margin-top:.5rem;letter-spacing:.05em;background:none;border:none;font-family:'Jost',sans-serif;padding:0;text-align:right;text-decoration:underline}
+/* ── SHOP PAGE ── */
+#shopPage{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:500;background:var(--white);overflow-y:auto;animation:shopIn .35s cubic-bezier(.16,1,.3,1)}
+#shopPage.open{display:block}
+@keyframes shopIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.shop-header{position:sticky;top:0;z-index:10;background:rgba(253,249,255,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:0 5%}
+.shop-header-inner{display:flex;align-items:center;justify-content:space-between;height:58px;max-width:1100px;margin:0 auto}
+.shop-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--plum2)}
+.shop-logo span{font-size:.5rem;letter-spacing:.25em;color:var(--muted);display:block;text-transform:uppercase;margin-top:-2px}
+.shop-back{background:none;border:none;color:var(--muted);font-size:.75rem;letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;gap:.4rem;font-family:'Jost',sans-serif;transition:color .2s}
+.shop-back:hover{color:var(--plum)}
+.shop-ham{display:flex;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.shop-ham span{width:22px;height:1.5px;background:var(--plum);display:block}
+/* drawer */
+.shop-drawer{position:fixed;top:0;right:-100%;width:min(300px,82vw);height:100vh;background:var(--dark);z-index:600;transition:right .35s cubic-bezier(.16,1,.3,1);padding:5rem 2rem 2rem;display:flex;flex-direction:column;gap:0}
+.shop-drawer.open{right:0}
+.shop-drawer-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:599;display:none}
+.shop-drawer-overlay.open{display:block}
+.shop-drawer-close{position:absolute;top:1.2rem;right:1.2rem;background:rgba(255,255,255,.08);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.shop-drawer-title{font-size:.6rem;letter-spacing:.3em;color:rgba(201,168,76,.5);text-transform:uppercase;margin-bottom:1.5rem;font-family:'Jost',sans-serif}
+.shop-drawer a{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:rgba(245,240,247,.75);text-decoration:none;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.06);transition:color .2s;cursor:pointer}
+.shop-drawer a:hover{color:var(--gold)}
+/* hero */
+.shop-hero{background:linear-gradient(135deg,var(--plum2),var(--dark));padding:2.5rem 5%;text-align:center}
+.shop-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;color:var(--cream);margin-bottom:.3rem}
+.shop-hero h1 em{color:var(--gold);font-style:italic}
+.shop-hero p{font-size:.8rem;color:rgba(245,240,247,.45);letter-spacing:.08em}
+/* filters */
+.shop-filters{padding:1.2rem 5%;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--line);background:var(--white)}
+.ftab{background:none;border:1px solid var(--line);color:var(--muted);padding:.42rem 1.1rem;font-size:.73rem;letter-spacing:.1em;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s}
+.ftab:hover,.ftab.on{background:var(--plum);border-color:var(--plum);color:#fff}
+/* grid */
+.shop-body{max-width:1100px;margin:0 auto;padding:2rem 5%}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+/* card */
+.pcard{background:var(--white);border:1px solid var(--line);transition:transform .25s,box-shadow .25s;overflow:hidden;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(107,63,122,.12)}
+.pcard-img{width:100%;aspect-ratio:1;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pcard-emoji{font-size:3.5rem;line-height:1}
+.pcard-badge{position:absolute;top:.6rem;right:.6rem;background:var(--gold);color:var(--dark);font-size:.58rem;letter-spacing:.1em;padding:.2rem .5rem;text-transform:uppercase}
+.pcard-body{padding:1.1rem;flex:1;display:flex;flex-direction:column;gap:.35rem}
+.pcard-cat{font-size:.6rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.pcard-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--plum2);font-weight:500;line-height:1.3}
+.pcard-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gold);font-weight:600;margin-top:auto;padding-top:.5rem}
+.pcard-btn{margin-top:.6rem;background:var(--plum);color:#fff;border:none;padding:.65rem;font-size:.73rem;letter-spacing:.1em;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s;width:100%}
+.pcard-btn:hover{background:var(--plum2)}
+@media(max-width:480px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}.pcard-body{padding:.85rem}}
+
+</style>
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=ILS&locale=he_IL" data-namespace="paypal_sdk"></script>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function(){ try { emailjs.init({ publicKey: 'wkWFjmfTUoKMFi8f1' }); } catch(e) { console.warn('emailjs init failed', e); } })();
+  </script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="text-align:center">
+    <div class="logo-he">בית לרגש</div>
+    <div class="logo-en">Beit LaRegesh</div>
+  </div>
+</nav>
+
+<!-- HAM FIXED BUTTON - separate from nav -->
+<button id="mainHamBtn" onclick="toggleMobMenu()" id="mainHamBtn" style="position:fixed;top:0;left:0;width:60px;height:60px;z-index:150;background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px">
+  <div style="width:26px;height:3px;background:#4a2857;border-radius:3px"></div>
+  <div style="width:26px;height:3px;background:#4a2857;border-radius:3px"></div>
+  <div style="width:26px;height:3px;background:#4a2857;border-radius:3px"></div>
+</button>
+<div class="mob-menu">
+  <button class="mob-close" onclick="closeMobMenu()">✕</button>
+  <a href="javascript:void(0)" onclick="document.getElementById('services')?.scrollIntoView({behavior:'smooth'});document.querySelector('.mob-menu').classList.remove('open')">טיפולים</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('soul-map')?.scrollIntoView({behavior:'smooth'});document.querySelector('.mob-menu').classList.remove('open')">מפת הנשמה</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('about')?.scrollIntoView({behavior:'smooth'});document.querySelector('.mob-menu').classList.remove('open')">אודות</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'});document.querySelector('.mob-menu').classList.remove('open')">ביקורות</a>
+  <a href="javascript:void(0)" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});document.querySelector('.mob-menu').classList.remove('open')">צרי קשר</a>
+  <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem">
+    <button onclick="openShop();document.querySelector('.mob-menu').classList.remove('open')" style="background:var(--gold);color:var(--dark);padding:.9rem 2rem;font-size:.8rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-align:center">🛍️ חנות המוצרים</button>
+    <button onclick="openQuiz();document.querySelector('.mob-menu').classList.remove('open')" style="background:var(--plum);color:#fff;padding:.9rem 2rem;font-size:.8rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-align:center">✨ מצאי את הטיפול שלך</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">✦ טיפול רגשי מעמיק</div>
+      <h1>המקום שבו <em>את</em><br>פוגשת את עצמך.</h1>
+      <p class="hero-sub">מרחב טיפולי עמוק ואינטואיטיבי לנשים — כי את ראויה למקום שבו הנשמה שלך יכולה לנשום ולצמוח.</p>
+      <div class="hero-btns">
+        <a href="javascript:void(0)" onclick="openQuiz()" class="btn-gold">✨ מצאי את הטיפול שלך</a>
+        <a href="javascript:void(0)" onclick="openShop()" class="btn-outline" style="border-color:rgba(201,168,76,.4);color:var(--gold)">🛍️ חנות המוצרים</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">100+</span><span class="stat-label">נשים טופלו</span></div>
+        <div><span class="stat-num">4</span><span class="stat-label">שיטות טיפול</span></div>
+        <div><span class="stat-num">100%</span><span class="stat-label">מרחב בטוח</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orb">
+        <div class="hero-orb-inner">כל אישה נושאת בתוכה<br>את הכוח לריפוי</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BANNER -->
+<a href="javascript:void(0)" onclick="openShop()" style="display:block;text-decoration:none;background:linear-gradient(135deg,var(--plum2),var(--dark));padding:2.5rem 6%;text-align:center;transition:opacity .2s" onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
+  <div style="font-size:.62rem;letter-spacing:.3em;color:rgba(201,168,76,.6);text-transform:uppercase;margin-bottom:.6rem">✦ מרקחת האבנים ✦</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:300;color:var(--cream);margin-bottom:.5rem">ערכות ריפוי ו<em style="color:var(--gold);font-style:italic">מתנות אנרגטיות</em> של ד"ר גבריאלוב</h2>
+  <p style="font-size:.78rem;color:rgba(245,240,247,.5);letter-spacing:.06em">12 מוצרים • לחצי לחנות המוצרים ←</p>
+</a>
+
+<div class="divider">✦</div>
+
+<section id="soul-map" style="padding:6rem 6%;background:#1a0d2e;position:relative;overflow:hidden;z-index:1;">
+  <canvas id="soulCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  <div style="position:relative;z-index:2;max-width:700px;margin:0 auto;text-align:center;">
+    <div style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:1rem;">✦ חוויה אינטראקטיבית ✦</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:#f5f0f7;margin-bottom:0.5rem;">מפת <em style="font-style:italic;color:#c9a84c;">הנשמה</em></h2>
+    <p style="color:rgba(245,240,247,0.45);font-size:0.88rem;margin-bottom:2.5rem;">לחצי על נקודה זוהרת בגוף — וגלי מה הנשמה שלך אומרת</p>
+
+    <div style="position:relative;display:inline-block;width:200px;max-width:100%;">
+      <svg id="soulBody" viewBox="0 0 200 450" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+        <!-- גוף -->
+        <ellipse cx="100" cy="52" rx="32" ry="36" fill="rgba(107,63,122,0.35)" stroke="rgba(201,168,76,0.4)" stroke-width="1.2"/>
+        <rect x="92" y="86" width="16" height="20" rx="4" fill="rgba(107,63,122,0.35)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        <path d="M55 105 Q65 95 100 97 Q135 95 145 105 L152 210 Q144 220 100 222 Q56 220 48 210 Z" fill="rgba(107,63,122,0.25)" stroke="rgba(201,168,76,0.35)" stroke-width="1.2"/>
+        <path d="M55 110 Q35 145 30 185 Q28 205 35 215" stroke="rgba(201,168,76,0.3)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M145 110 Q165 145 170 185 Q172 205 165 215" stroke="rgba(201,168,76,0.3)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M62 218 Q68 260 64 310 L60 385 Q63 402 74 406 L88 408 Q93 392 95 345 Q99 318 100 314 Q101 318 105 345 L107 408 Q119 408 126 406 L140 385 L136 310 Q130 260 138 218 Z" fill="rgba(107,63,122,0.25)" stroke="rgba(201,168,76,0.3)" stroke-width="1.2"/>
+
+        <!-- נקודות לחיצה — גדולות וברורות -->
+        <circle cx="100" cy="15" r="18" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-crown')" style="cursor:pointer;"/>
+        <circle cx="100" cy="15" r="7" fill="rgba(201,168,76,0.6)" onclick="onSoulClick('sp-crown')" style="cursor:pointer;"/>
+
+        <circle cx="100" cy="93" r="16" fill="rgba(107,192,230,0.08)" stroke="rgba(107,192,230,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-throat')" style="cursor:pointer;"/>
+        <circle cx="100" cy="93" r="6" fill="rgba(107,192,230,0.65)" onclick="onSoulClick('sp-throat')" style="cursor:pointer;"/>
+
+        <circle cx="88" cy="138" r="17" fill="rgba(220,80,120,0.08)" stroke="rgba(220,80,120,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-heart')" style="cursor:pointer;"/>
+        <circle cx="88" cy="138" r="7" fill="rgba(220,80,120,0.65)" onclick="onSoulClick('sp-heart')" style="cursor:pointer;"/>
+
+        <circle cx="100" cy="172" r="16" fill="rgba(255,210,60,0.08)" stroke="rgba(255,210,60,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-solar')" style="cursor:pointer;"/>
+        <circle cx="100" cy="172" r="6" fill="rgba(255,210,60,0.65)" onclick="onSoulClick('sp-solar')" style="cursor:pointer;"/>
+
+        <circle cx="100" cy="205" r="15" fill="rgba(255,140,50,0.08)" stroke="rgba(255,140,50,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-belly')" style="cursor:pointer;"/>
+        <circle cx="100" cy="205" r="5.5" fill="rgba(255,140,50,0.65)" onclick="onSoulClick('sp-belly')" style="cursor:pointer;"/>
+
+        <circle cx="100" cy="255" r="16" fill="rgba(180,60,60,0.08)" stroke="rgba(180,60,60,0.5)" stroke-width="1.5" onclick="onSoulClick('sp-root')" style="cursor:pointer;"/>
+        <circle cx="100" cy="255" r="7" fill="rgba(180,60,60,0.65)" onclick="onSoulClick('sp-root')" style="cursor:pointer;"/>
+      </svg>
+
+      <!-- תוויות -->
+      <div style="position:absolute;top:5px;right:-80px;font-size:0.62rem;color:rgba(201,168,76,0.6);letter-spacing:0.08em;white-space:nowrap;">— כתר</div>
+      <div style="position:absolute;top:80px;right:-80px;font-size:0.62rem;color:rgba(107,192,230,0.6);letter-spacing:0.08em;white-space:nowrap;">— גרון</div>
+      <div style="position:absolute;top:125px;right:-75px;font-size:0.62rem;color:rgba(220,80,120,0.6);letter-spacing:0.08em;white-space:nowrap;">— לב</div>
+      <div style="position:absolute;top:160px;left:-85px;font-size:0.62rem;color:rgba(255,210,60,0.6);letter-spacing:0.08em;white-space:nowrap;">מקלעת —</div>
+      <div style="position:absolute;top:192px;left:-70px;font-size:0.62rem;color:rgba(255,140,50,0.6);letter-spacing:0.08em;white-space:nowrap;">בטן —</div>
+      <div style="position:absolute;top:243px;left:-75px;font-size:0.62rem;color:rgba(180,60,60,0.6);letter-spacing:0.08em;white-space:nowrap;">שורש —</div>
+    </div>
+
+    <!-- הודעה -->
+    <div id="soulMessage" style="margin-top:2.5rem;min-height:130px;padding:0 1rem;opacity:0;transition:opacity 0.5s;text-align:center;">
+      <div id="soulMsgIcon" style="font-size:2.2rem;margin-bottom:0.6rem;"></div>
+      <div id="soulMsgTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:0.5rem;"></div>
+      <div id="soulMsgText" style="font-family:'Jost',sans-serif;font-size:0.85rem;color:rgba(245,240,247,0.6);line-height:1.85;max-width:420px;margin:0 auto;"></div>
+    </div>
+  </div>
+</section>
+
+<div id="soulModalOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:5000;overflow-y:auto;">
+  <div id="sm-bg" style="position:fixed;top:0;left:0;right:0;bottom:0;transition:background 0.6s;"></div>
+  <canvas id="soulModalCanvas" style="position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1;"></canvas>
+  
+  <button onclick="closeSoulModal()" style="position:fixed;top:1.2rem;left:1.2rem;z-index:10;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);width:42px;height:42px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;border-radius:50%;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:all 0.2s;">✕</button>
+
+  <div style="position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:4rem 1.5rem 2rem;">
+    <div style="width:100%;max-width:580px;animation:soulModalIn 0.6s cubic-bezier(0.16,1,0.3,1) both;">
+
+      <!-- מבוא -->
+      <div id="sm-intro" style="text-align:center;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:2.5rem;animation:fadeInUp 0.6s 0.2s both;"></div>
+
+      <!-- סמל ענק -->
+      <div id="sm-symbol" style="font-size:clamp(5rem,15vw,9rem);line-height:1;text-align:center;margin-bottom:1.5rem;animation:symbolFloat 4s ease-in-out infinite;"></div>
+
+      <!-- כותרת -->
+      <div style="text-align:center;margin-bottom:2.5rem;animation:fadeInUp 0.6s 0.3s both;">
+        <div id="sm-icon" style="font-size:2.2rem;margin-bottom:0.8rem;"></div>
+        <h2 id="sm-title" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,4rem);font-weight:300;line-height:1.05;margin-bottom:0.5rem;"></h2>
+        <div id="sm-subtitle" style="font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(245,240,247,0.4);"></div>
+      </div>
+
+      <!-- קו זוהר -->
+      <div id="sm-line" style="height:1px;margin:0 auto 2.5rem;max-width:200px;transition:background 0.5s;"></div>
+
+      <!-- טקסט ראשי -->
+      <p id="sm-text" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3.5vw,1.4rem);color:rgba(245,240,247,0.85);line-height:1.85;margin-bottom:1.5rem;text-align:center;font-style:italic;animation:fadeInUp 0.6s 0.4s both;"></p>
+
+      <!-- פרטים עמוקים -->
+      <div id="sm-detail" style="background:rgba(255,255,255,0.04);border-right:2px solid;padding:1.2rem 1.5rem;margin-bottom:2.5rem;font-family:'Jost',sans-serif;font-size:0.88rem;color:rgba(245,240,247,0.6);line-height:1.9;animation:fadeInUp 0.6s 0.5s both;"></div>
+
+      <!-- שתי עמודות: סימנים + ריפוי -->
+      <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:2.5rem;animation:fadeInUp 0.6s 0.6s both;">
+        <div>
+          <div style="font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(245,240,247,0.4);margin-bottom:1rem;">סימנים שזה מדבר אליך</div>
+          <div id="sm-symptoms" style="font-family:'Jost',sans-serif;font-size:0.88rem;color:rgba(245,240,247,0.75);line-height:1.7;"></div>
+        </div>
+        <div>
+          <div style="font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(245,240,247,0.4);margin-bottom:1rem;">דרכי ריפוי</div>
+          <div id="sm-healing" style="font-family:'Jost',sans-serif;font-size:0.88rem;color:rgba(245,240,247,0.75);line-height:1.7;"></div>
+        </div>
+      </div>
+
+      <!-- אישור -->
+      <div id="sm-affirmation" style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;padding:1.5rem;border-top:1px solid;border-bottom:1px solid;margin-bottom:2.5rem;line-height:1.6;animation:fadeInUp 0.6s 0.7s both;"></div>
+
+      <!-- CTA -->
+      <div id="sm-cta" style="text-align:center;padding:1.5rem;border:1px solid;margin-bottom:2rem;animation:fadeInUp 0.6s 0.8s both;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(245,240,247,0.9);margin-bottom:1rem;line-height:1.6;">מוכנה לטיפול מותאם אישית?</div>
+        <button onclick="closeSoulModal();setTimeout(()=>document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}),300)" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:0.85rem 2rem;font-size:0.78rem;letter-spacing:0.15em;cursor:pointer;font-family:'Jost',sans-serif;text-transform:uppercase;transition:all 0.2s;">צרי קשר לתיאום</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<style>
+.co-label{display:block;font-size:.68rem;letter-spacing:.15em;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase}
+.co-input{
+  width:100%;
+  background:#2d1a3d !important;
+  border:1.5px solid rgba(201,168,76,.4) !important;
+  color:#f5f0f7 !important;
+  padding:.8rem 1rem;
+  font-family:'Jost',sans-serif;
+  font-size:1rem;
+  font-weight:400;
+  outline:none;
+  border-radius:4px;
+  -webkit-text-fill-color:#f5f0f7 !important;
+  caret-color:#c9a84c;
+  forced-color-adjust:none;
+}
+.co-input::placeholder{color:rgba(245,240,247,.35) !important;-webkit-text-fill-color:rgba(245,240,247,.35) !important}
+.co-input:focus{border-color:rgba(201,168,76,.8) !important}
+.co-input:-webkit-autofill,.co-input:-webkit-autofill:hover,.co-input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#f5f0f7 !important;
+  -webkit-box-shadow:0 0 0px 1000px #2d1a3d inset !important;
+}
+.co-label{color:var(--gold) !important}
+#checkoutOverlay{color-scheme:light;background:#1e1025 !important}
+#checkoutOverlay>div{background:transparent}
+#checkoutOverlay h2{color:#f5f0f7 !important}
+#checkoutOverlay .co-step{color:rgba(245,240,247,.5)}
+#checkoutOverlay .co-step.active{background:var(--plum);color:#fff}
+#checkoutOverlay select.co-input option{background:#2d1a3d;color:#f5f0f7}
+.co-step{font-size:.72rem;letter-spacing:.1em;color:var(--muted);padding:.3rem .6rem;border-radius:20px;white-space:nowrap}
+.co-step.active{background:var(--plum);color:#fff}
+</style>
+
+<!-- ═══ MOB MENU ═══ -->
+<div class="mob-menu">
+  <button class="mob-close" onclick="closeMobMenu()">✕</button>
+  <a onclick="document.getElementById('services')?.scrollIntoView({behavior:'smooth'});closeMobMenu()">טיפולים</a>
+  <a onclick="document.getElementById('soul-map')?.scrollIntoView({behavior:'smooth'});closeMobMenu()">מפת הנשמה</a>
+  <a onclick="document.getElementById('about')?.scrollIntoView({behavior:'smooth'});closeMobMenu()">אודות</a>
+  <a onclick="document.getElementById('testimonials')?.scrollIntoView({behavior:'smooth'});closeMobMenu()">ביקורות</a>
+  <a onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'});closeMobMenu()">צרי קשר</a>
+  <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem">
+    <button onclick="openShop();closeMobMenu()" style="background:var(--gold);color:var(--dark);padding:.9rem 2rem;font-size:.8rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-align:center">🛍️ חנות המוצרים</button>
+    <button onclick="openQuiz();closeMobMenu()" style="background:var(--plum);color:#fff;padding:.9rem 2rem;font-size:.8rem;letter-spacing:.15em;border:none;cursor:pointer;font-family:'Jost',sans-serif;text-align:center">✨ מצאי את הטיפול שלך</button>
+  </div>
+</div>
+<script>
+// ── SHOP ──
+function openShop(){
+  document.getElementById('shopPage').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('shopPage').scrollTop=0;
+  document.getElementById('mainHamBtn').style.display='none';
+}
+function closeShop(){
+  document.getElementById('shopPage').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('mainHamBtn').style.display='flex';
+}
+function openShopDrawer(){
+  document.getElementById('shopDrawer').classList.add('open');
+  document.getElementById('shopDrawerOverlay').classList.add('open');
+}
+function closeShopDrawer(){
+  document.getElementById('shopDrawer').classList.remove('open');
+  document.getElementById('shopDrawerOverlay').classList.remove('open');
+}
+function filterShop(cat,btn){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+function shopOrder(product,price){
+  const msg=encodeURIComponent('שלום! אני מעוניינת להזמין: '+product+' במחיר ₪'+price);
+  window.open('https://wa.me/972500000000?text='+msg,'_blank');
+}
+
+// ── MOB MENU ──
+function toggleMobMenu(){
+  const m=document.querySelector('.mob-menu');
+  const btn=document.getElementById('mainHamBtn');
+  if(m.classList.contains('open')){
+    m.classList.remove('open');
+    if(btn) btn.style.display='flex';
+  } else {
+    m.classList.add('open');
+    if(btn) btn.style.display='none';
+  }
+}
+function closeMobMenu(){
+  document.querySelector('.mob-menu').classList.remove('open');
+  const btn=document.getElementById('mainHamBtn');
+  if(btn) btn.style.display='flex';
+}
+
+// ── CART ──
+const FREE_SHIPPING=180, SHIPPING_COST=25;
+let cart=JSON.parse(localStorage.getItem('beit_cart')||'[]');
+function saveCart(){localStorage.setItem('beit_cart',JSON.stringify(cart));}
+function addToCart(name,price,btn){
+  const ex=cart.find(i=>i.name===name);
+  if(ex){ex.qty++;}else{cart.push({name,price,qty:1});}
+  saveCart(); updateCartUI();
+  const orig=btn.textContent;
+  btn.textContent='✓ נוסף!'; btn.style.background='#2d7d46';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';},1500);
+  setTimeout(openCart,400);
+}
+function removeFromCart(name){cart=cart.filter(i=>i.name!==name);saveCart();updateCartUI();renderCartItems();}
+function changeQty(name,delta){
+  const item=cart.find(i=>i.name===name);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)removeFromCart(name);
+  else{saveCart();updateCartUI();renderCartItems();}
+}
+function updateCartUI(){
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  const shipping=subtotal>=FREE_SHIPPING?0:(subtotal===0?0:SHIPPING_COST);
+  const total=subtotal+shipping;
+  const countEl=document.getElementById('cartCount');
+  const totalEl=document.getElementById('cartTotal');
+  const shippingEl=document.getElementById('shippingCost');
+  const barEl=document.getElementById('shippingBar');
+  if(countEl) countEl.textContent=count;
+  if(totalEl) totalEl.textContent='₪'+total.toLocaleString();
+  if(shippingEl) shippingEl.innerHTML=shipping===0?'<span style="color:#2d7d46;font-weight:600">חינם 🎁</span>':'₪'+SHIPPING_COST;
+  if(barEl&&subtotal>0){
+    if(subtotal>=FREE_SHIPPING){
+      barEl.style.cssText='margin-bottom:1rem;padding:.8rem 1rem;border-radius:4px;font-size:.78rem;text-align:center;line-height:1.5;background:rgba(45,125,70,.1);border:1px solid rgba(45,125,70,.3)';
+      barEl.innerHTML='🎁 <strong style="color:#2d7d46">משלוח חינם!</strong> כל הכבוד 🎉';
+    } else {
+      const diff=FREE_SHIPPING-subtotal;
+      const pct=Math.round((subtotal/FREE_SHIPPING)*100);
+      barEl.style.cssText='margin-bottom:1rem;padding:.8rem 1rem;border-radius:4px;font-size:.78rem;text-align:center;line-height:1.5;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25)';
+      barEl.innerHTML='<div style="margin-bottom:.4rem">עוד <strong style="color:var(--gold)">₪'+diff+'</strong> ומשלוח <strong>חינם</strong> 🚚</div><div style="background:rgba(201,168,76,.2);border-radius:10px;height:6px;overflow:hidden"><div style="background:var(--gold);height:100%;width:'+pct+'%;border-radius:10px;transition:width .4s"></div></div>';
+    }
+  } else if(barEl){barEl.innerHTML='';barEl.style.cssText='';}
+}
+function renderCartItems(){
+  const el=document.getElementById('cartItems');
+  if(!el) return;
+  if(cart.length===0){el.innerHTML='<div style="text-align:center;padding:3rem 1rem"><div style="font-size:3rem;margin-bottom:1rem">🛒</div><div style="font-family:\'Cormorant Garamond\',serif;font-size:1.3rem;color:var(--plum2)">הסל ריק</div></div>';return;}
+  el.innerHTML=cart.map(item=>'<div style="display:flex;align-items:center;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)"><div style="flex:1"><div style="font-size:.88rem;font-weight:500;color:var(--text)">'+item.name+'</div><div style="font-size:.78rem;color:var(--gold);margin-top:.2rem">₪'+item.price+'</div></div><div style="display:flex;align-items:center;gap:.5rem"><button onclick="changeQty(\''+item.name+'\',-1)" style="width:28px;height:28px;border:1px solid var(--line);background:none;cursor:pointer;font-size:1rem;border-radius:4px">-</button><span style="font-size:.9rem;min-width:20px;text-align:center">'+item.qty+'</span><button onclick="changeQty(\''+item.name+'\',1)" style="width:28px;height:28px;border:1px solid var(--line);background:none;cursor:pointer;font-size:1rem;border-radius:4px">+</button><button onclick="removeFromCart(\''+item.name+'\')" style="width:28px;height:28px;border:none;background:rgba(220,80,80,.1);color:#c0392b;cursor:pointer;border-radius:4px">🗑</button></div><div style="font-size:.9rem;font-weight:600;color:var(--plum);min-width:55px;text-align:left">₪'+(item.price*item.qty)+'</div></div>').join('');
+}
+function openCart(){
+  document.getElementById('cartDrawer').style.transform='translateX(0)';
+  document.getElementById('cartOverlay').style.display='block';
+  document.body.style.overflow='hidden';
+  renderCartItems(); updateCartUI();
+}
+function closeCart(){
+  document.getElementById('cartDrawer').style.transform='translateX(-100%)';
+  document.getElementById('cartOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+function checkoutWhatsapp(){
+  if(cart.length===0) return;
+  const subtotalWA=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shippingWA=subtotalWA>=FREE_SHIPPING?0:SHIPPING_COST;
+  const totalWA=subtotalWA+shippingWA;
+  const items=cart.map(i=>'• '+i.name+' ×'+i.qty+' = ₪'+(i.price*i.qty)).join('%0A');
+  const shippingLine=shippingWA===0?'%0Aמשלוח: חינם 🎁':'%0Aמשלוח: ₪'+shippingWA;
+  const msg='שלום! אני רוצה להזמין:%0A'+items+shippingLine+'%0Aסה"כ: ₪'+totalWA;
+  window.open('https://wa.me/972500000000?text='+msg,'_blank');
+}
+
+// ── CHECKOUT ──
+function openCheckout(){
+  if(cart.length===0){alert('הסל ריק');return;}
+  closeCart();
+  document.getElementById('checkoutOverlay').style.display='block';
+  document.body.style.overflow='hidden';
+  document.getElementById('checkoutOverlay').scrollTop=0;
+  renderCheckoutSummary();
+  setTimeout(fixCheckoutInputs,100);
+}
+function closeCheckout(){
+  document.getElementById('checkoutOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+function fixCheckoutInputs(){
+  document.querySelectorAll('#checkoutOverlay input').forEach(el=>{
+    el.style.cssText='background:#000 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:2px solid #c9a84c !important;border-radius:4px !important;padding:11px 14px !important;font-size:18px !important;width:100% !important;box-sizing:border-box !important;outline:none !important;font-family:Jost,sans-serif !important;display:block !important';
+  });
+}
+function renderCheckoutSummary(){
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const shipping=subtotal>=FREE_SHIPPING?0:SHIPPING_COST;
+  const total=subtotal+shipping;
+  const sumEl=document.getElementById('co-summary');
+  const totEl=document.getElementById('co-total-display');
+  const payEl=document.getElementById('co-pay-total');
+  if(sumEl) sumEl.innerHTML=cart.map(i=>'<div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--text);margin-bottom:.4rem"><span>'+i.name+' ×'+i.qty+'</span><span style="color:var(--gold)">₪'+(i.price*i.qty)+'</span></div>').join('')+(shipping===0?'<div style="display:flex;justify-content:space-between;font-size:.8rem;color:#2d7d46;margin-bottom:.3rem"><span>משלוח</span><span>חינם 🎁</span></div>':'<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:.3rem"><span>משלוח</span><span>₪'+shipping+'</span></div>');
+  if(totEl) totEl.textContent='₪'+total;
+  if(payEl) payEl.textContent='₪'+total;
+}
+function goToStep1(){
+  document.getElementById('coStep1').style.display='block';
+  document.getElementById('coStep2').style.display='none';
+  document.getElementById('coStep3').style.display='none';
+  document.getElementById('step1-tab').classList.add('active');
+  document.getElementById('step2-tab').classList.remove('active');
+  document.getElementById('step3-tab').classList.remove('active');
+}
+function goToStep2(){
+  const fname=document.getElementById('co-fname').value.trim();
+  const email=document.getElementById('co-email').value.trim();
+  const phone=document.getElementById('co-phone').value.trim();
+  const address=document.getElementById('co-address').value.trim();
+  if(!fname||!email||!phone||!address){alert('נא למלא את כל השדות המסומנים *');return;}
+  if(!email.includes('@')){alert('כתובת אימייל לא תקינה');return;}
+  document.getElementById('coStep1').style.display='none';
+  document.getElementById('coStep2').style.display='block';
+  document.getElementById('step1-tab').classList.remove('active');
+  document.getElementById('step2-tab').classList.add('active');
+  document.getElementById('checkoutOverlay').scrollTop=0;
+  setTimeout(fixCheckoutInputs,100);
+}
+function formatCard(inp){
+  let v=inp.value.replace(/\D/g,'').slice(0,16);
+  inp.value=v.replace(/(.{4})/g,'$1 ').trim();
+  const icon=document.getElementById('cardIcon');
+  if(icon){if(v.startsWith('4'))icon.textContent='💙';else if(v.startsWith('5')||v.startsWith('2'))icon.textContent='🔴';else if(v.startsWith('3'))icon.textContent='🟦';else icon.textContent='💳';}
+}
+function formatExp(inp){
+  let v=inp.value.replace(/\D/g,'');
+  if(v.length>=2) v=v.slice(0,2)+'/'+v.slice(2,4);
+  inp.value=v;
+}
+function processPayment(){
+  const card=document.getElementById('co-card').value.replace(/\s/g,'');
+  const exp=document.getElementById('co-exp').value;
+  const cvv=document.getElementById('co-cvv').value;
+  const cname=document.getElementById('co-cname').value.trim();
+  if(card.length<16){alert('מספר כרטיס לא תקין');return;}
+  if(exp.length<5){alert('תאריך תוקף לא תקין');return;}
+  if(cvv.length<3){alert('CVV לא תקין');return;}
+  if(!cname){alert('נא להזין שם בעל הכרטיס');return;}
+  document.getElementById('coStep2').style.display='none';
+  document.getElementById('coStep3').style.display='block';
+  document.getElementById('step2-tab').classList.remove('active');
+  document.getElementById('step3-tab').classList.add('active');
+  document.getElementById('checkoutOverlay').scrollTop=0;
+  document.getElementById('coProcessing').style.display='block';
+  document.getElementById('coSuccess').style.display='none';
+  setTimeout(()=>{
+    const fname=document.getElementById('co-fname').value;
+    const lname=document.getElementById('co-lname').value;
+    const email=document.getElementById('co-email').value;
+    const orderId='BL'+Date.now().toString().slice(-6);
+    document.getElementById('coProcessing').style.display='none';
+    document.getElementById('coSuccess').style.display='block';
+    document.getElementById('coSuccessName').textContent=fname+' '+lname+' | '+email;
+    document.getElementById('coOrderId').textContent=orderId;
+    const orders=JSON.parse(localStorage.getItem('bl_orders')||'[]');
+    orders.push({id:orderId,date:new Date().toLocaleString('he-IL'),name:fname+' '+lname,email,phone:document.getElementById('co-phone').value,address:document.getElementById('co-address').value,items:cart,total:cart.reduce((s,i)=>s+i.price*i.qty,0)});
+    localStorage.setItem('bl_orders',JSON.stringify(orders));
+    cart=[];saveCart();updateCartUI();
+  },2500);
+}
+
+// ── QUIZ ──
+const quizData={
+  q1:{title:'מה מביאה אותך אלינו?',sub:'בחרי את המשפט שהכי מהדהד בלבך כרגע',opts:['💔 כאב רגשי עמוק — פגיעה, אכזבה, או אבדן שקשה לשחרר','😮‍💨 עייפות נפשית — מרגישה ריקה, כבדה, וחסרת מרץ','🌀 דפוסים שחוזרים על עצמם — ביחסים, בעבודה, בחיים','😰 חרדה ופחדים — מחשבות שלא שוקטות, תחושת אי-שקט','🪞 חוסר ביטחון עצמי — קושי להאמין בעצמי ובכוחותיי','🔇 קושי בביטוי עצמי — לא מצליחה לומר מה שאני מרגישה','🌫️ תחושת ניתוק — מעצמי, מהחיים, מהמשמעות','💥 טראומה או פצע ישן — משהו שנשאתי שנים ועדיין כואב']},
+  q2:{title:'איך את מעדיפה לעבוד?',sub:'בחרי את הסגנון שמרגיש לך נכון',opts:['דרך הגוף ואנרגיה — חוויתי ועמוק','דרך שיחה ועבודה על דפוסים','דרך כלים ויזואליים וסמליים','דרך כלים מעשיים ושינוי מהיר']}
+};
+const recs={'00':'אבני החושן — האבנות עובדות ישירות עם כאב רגשי עמוק, מסייעות לשחרר טינה ולרפא פצעים שנשמרו בגוף שנים.','01':'אבני החושן — עייפות נפשית מקורה לעיתים בחסימות אנרגטיות. הטיפול מחזיר את הזרימה ואת תחושת החיות.','02':'תרפיית המימדים — מגיעה לשורשים העמוקים של דפוסים חוזרים.','03':'אבני החושן — חרדה ופחדים נובעים לרוב מחוסר איזון אנרגטי.','04':'NLP — הכלי המדויק ביותר לפירוק אמונות מגבילות.','05':'טיפול בקלפים — שפה ויזואלית לביטוי עצמי.','06':'תרפיית המימדים — לחיבור מחדש לתחושת ה"אני".','07':'תרפיית המימדים — לעיבוד טראומות ופצעים ישנים.','10':'אבני החושן — מאזנות מרכזי אנרגיה.','11':'תרפיית המימדים — שחרור דפוסים ישנים.','12':'טיפול בקלפים — מראה לנפש.','13':'NLP — שינוי אמונות מגבילות.','14':'NLP — חיזוק ביטחון עצמי.','15':'טיפול בקלפים — לביטוי עצמי.','16':'תרפיית המימדים — לניתוק.','17':'תרפיית המימדים — לטראומות.','20':'אבני החושן — ביטוי עצמי.','21':'NLP — ביטחון עצמי.','22':'טיפול בקלפים — כיוון.','23':'אבני החושן — כוח אישי.','24':'NLP — ביטחון.','25':'טיפול בקלפים — ביטוי.','26':'תרפיית המימדים — משמעות.','27':'תרפיית המימדים — טראומה.'};
+let qSel={};
+function openQuiz(){document.getElementById('quizOverlay').classList.add('open');renderQ1();}
+function closeQuiz(){document.getElementById('quizOverlay').classList.remove('open');}
+function renderQ1(){
+  qSel={};
+  document.getElementById('qProgress').style.width='33%';
+  const d=quizData.q1;
+  document.getElementById('qContent').innerHTML='<div style="text-align:center;margin-bottom:1.5rem"><div style="font-size:1.8rem;margin-bottom:.5rem">🌸</div><div class="q-title">'+d.title+'</div><p class="q-sub">'+d.sub+'</p></div><div class="q-opts">'+d.opts.map((o,i)=>'<div class="q-opt" onclick="selQ1('+i+',this)">'+o+'</div>').join('')+'</div><button class="q-next" onclick="goQ2()" style="opacity:.4;pointer-events:none" id="q1next">המשך →</button>';
+}
+function selQ1(i,el){document.querySelectorAll('.q-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');qSel.q1=i;const b=document.getElementById('q1next');b.style.opacity='1';b.style.pointerEvents='';}
+function goQ2(){
+  if(qSel.q1===undefined)return;
+  document.getElementById('qProgress').style.width='66%';
+  const d=quizData.q2;
+  document.getElementById('qContent').innerHTML='<div class="q-title">'+d.title+'</div><p class="q-sub">'+d.sub+'</p><div class="q-opts">'+d.opts.map((o,i)=>'<div class="q-opt" onclick="selQ2('+i+',this)">'+o+'</div>').join('')+'</div><button class="q-next" onclick="showRec()" style="opacity:.4;pointer-events:none" id="q2next">המשך →</button>';
+}
+function selQ2(i,el){document.querySelectorAll('.q-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');qSel.q2=i;const b=document.getElementById('q2next');b.style.opacity='1';b.style.pointerEvents='';}
+function showRec(){
+  if(qSel.q2===undefined)return;
+  document.getElementById('qProgress').style.width='100%';
+  const key=''+qSel.q1+qSel.q2;
+  const rec=recs[key]||recs['00'];
+  const[name,...rest]=rec.split(' — ');
+  document.getElementById('qContent').innerHTML='<div class="q-title">ההמלצה שלנו עבורך ✨</div><p class="q-sub">על בסיס התשובות שלך:</p><div class="q-rec"><h4>'+name+'</h4><p>'+rest.join(' — ')+'</p></div><div style="margin-bottom:.8rem"><label style="display:block;font-size:.7rem;letter-spacing:.15em;color:var(--muted);margin-bottom:.3rem">שם מלא</label><input type="text" id="q_name" placeholder="שמך" style="width:100%;border:1px solid var(--line);padding:.75rem;font-size:.88rem;border-radius:4px;outline:none"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem"><div><label style="display:block;font-size:.7rem;letter-spacing:.15em;color:var(--muted);margin-bottom:.3rem">טלפון</label><input type="tel" id="q_phone" placeholder="050-0000000" dir="ltr" style="width:100%;border:1px solid var(--line);padding:.75rem;font-size:.88rem;border-radius:4px;outline:none"></div></div><button class="q-next" onclick="submitQuiz()">✉️ שלחי פרטים</button><p style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:.8rem">נחזור אליך תוך 24 שעות 🤍</p>';
+}
+function submitQuiz(){
+  const name=document.getElementById('q_name')?.value?.trim();
+  const phone=document.getElementById('q_phone')?.value?.trim();
+  if(!name||!phone){alert('נא למלא שם וטלפון');return;}
+  document.getElementById('qContent').innerHTML='<div style="text-align:center;padding:3rem 1rem"><div style="font-size:3rem;margin-bottom:1rem">🤍</div><div class="q-title" style="font-size:1.8rem">תודה, '+name+'!</div><p class="q-sub">נחזור אליך בהקדם.</p></div>';
+  setTimeout(closeQuiz,3000);
+}
+
+// ── REVEAL ──
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>updateCartUI());
+</script>
+
+<!-- ═══ SHOP PAGE ═══ -->
+<div id="shopPage">
+  <div class="shop-drawer-overlay" id="shopDrawerOverlay" onclick="closeShopDrawer()"></div>
+  <div class="shop-drawer" id="shopDrawer">
+    <button class="shop-drawer-close" onclick="closeShopDrawer()">✕</button>
+    <div class="shop-drawer-title">ניווט</div>
+    <a onclick="closeShop()">← דף הבית</a>
+    <a onclick="closeShop();setTimeout(()=>document.getElementById('services')?.scrollIntoView({behavior:'smooth'}),300)">טיפולים</a>
+    <a onclick="closeShop();setTimeout(()=>document.getElementById('soul-map')?.scrollIntoView({behavior:'smooth'}),300)">מפת הנשמה</a>
+    <a onclick="closeShop();setTimeout(()=>document.getElementById('about')?.scrollIntoView({behavior:'smooth'}),300)">אודות</a>
+  </div>
+  <div class="shop-header">
+    <div class="shop-header-inner">
+      <div class="shop-logo">בית לרגש <span>Beit LaRegesh</span></div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button class="shop-back" onclick="closeShop()">← חזרה לאתר</button>
+        <button class="shop-ham" onclick="openShopDrawer()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="shop-hero"><h1>מרקחת <em>האבנים</em></h1><p>ערכות ריפוי ומתנות אנרגטיות של ד"ר גבריאלוב</p></div>
+  <div class="shop-filters">
+    <button class="ftab on" onclick="filterShop('all',this)">הכל (17)</button>
+    <button class="ftab" onclick="filterShop('kit',this)">ערכות ריפוי (11)</button>
+    <button class="ftab" onclick="filterShop('gift',this)">מתנות אנרגטיות (4)</button>
+    <button class="ftab" onclick="filterShop('course',this)">קורסים (1)</button>
+  </div>
+  <div class="shop-body"><div class="shop-grid" id="shopGrid">
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shina.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שינה טובה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה המשלבת אמטיסט, אבן ירח ולברדוריט — אבנות הידועות בסגולותיהן להרגעת מערכת העצבים ועידוד שינה עמוקה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('שינה טובה',120,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/izun.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💛</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לאיזון גוף נפש</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ערכה מקיפה לכל מרכזי האנרגיה. קוורץ שקוף לניקוי, ירקן לאיזון, אמטיסט לרוחניות — הרמוניה בין גוף נפש ורוח.</div><div class="pcard-price">₪220</div><button class="pcard-btn" onclick="addToCart('לאיזון גוף נפש',220,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/kaas.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">😤</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כעס</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס שחור לספיגת אנרגיות שליליות, אגט כחול להרגעה, רודוניט לסליחה ושחרור. לעיבוד כעסים והמרתם לאנרגיה בונה.</div><div class="pcard-price">₪120</div><button class="pcard-btn" onclick="addToCart('כעס',120,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/shefa.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌿</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">שפע והצלחה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ציטרין "אבן הסוחר" להצלחה, אוונטורין ירוק למזל, עין הנמר לביטחון בעסקים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('שפע והצלחה',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/energy.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">⚡</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כח מרץ ואנרגיה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">קרנליאן "אבן האש" למוטיבציה, רובי לכוח החיים, טורמלין אדום לאנרגיה ועוצמה.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כח מרץ ואנרגיה',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/joints.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🦴</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">כאבי פרקים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מלכית כחולה להפחתת דלקת, לאפיס לשיכוך כאב, אמזוניט להרגעת מתחים בגוף.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('כאבי פרקים',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bp.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🩺</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">יתר לחץ-דם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">ג'ייד ירוק לאיזון הלב, לבנדר ג'ייד להרגעה, אוניקס כחול לוויסות לחץ.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('יתר לחץ-דם',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/birth.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🌸</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">לידה קלה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן ירח לאנרגיה הנשית, מונגה למניעת כאב, רוז קוורץ לאהבה ורוגע. מלווה את תהליך הלידה.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('לידה קלה',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/diet.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🥗</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">דיאטה</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוונטורין ירוק לאיזון מטבולי, ציטרין נגד אכילה רגשית, אפטיט כחול-ירוק לדיכוי תיאבון.</div><div class="pcard-price">₪100</div><button class="pcard-btn" onclick="addToCart('דיאטה',100,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/bitachon.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">💪</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">ביטחון עצמי</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">עין הנמר לאמינות פנימית, ציטרין לחיוביות, קרנליאן לעוצמה אישית. מחזקות מרכז מקלעת השמש.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('ביטחון עצמי',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="kit"><div class="pcard-img"><img src="img/ocd.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🧠</div></div><div class="pcard-body"><div class="pcard-cat">ערכת ריפוי</div><div class="pcard-name">התמודדות עם OCD</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אוניקס לעצירת מחשבות טורדניות, לפיס לאזולי להרגעת הנפש, אמטיסט לאיזון מערכת העצבים.</div><div class="pcard-price">₪80</div><button class="pcard-btn" onclick="addToCart('התמודדות עם OCD',80,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/magen1.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✡️</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">מגן דוד אומנותי משובץ בטורקיז</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">טורקיז ידוע בסגולות הגנה, רפואה ואיזון אנרגטי. מחובר לשמים ולארץ, מגן על הלובש.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('מגן דוד אומנותי משובץ בטורקיז',520,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/cateye.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">🔮</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">עין החתול קריזובריל במגן דוד</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבן נדירה בעלת הגנה חזקה, מגינה מעין הרע ומחזקת את האינטואיציה.</div><div class="pcard-price">₪590</div><button class="pcard-btn" onclick="addToCart('עין החתול קריזובריל במגן דוד',590,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/pendant.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">✨</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">תליון עם שם השם</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">שמות קדושים עוטפים את הלובש באנרגיה אלוהית, מגינים מפני שליליות ומחזקים את הקשר הרוחני.</div><div class="pcard-price">₪520</div><button class="pcard-btn" onclick="addToCart('תליון עם שם השם',520,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="gift"><div class="pcard-img"><img src="img/bracelet.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📿</div><div class="pcard-badge">מתנה</div></div><div class="pcard-body"><div class="pcard-cat">מתנה אנרגטית</div><div class="pcard-name">צמיד בריאות</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">אבני חן נבחרות בהתאמה אישית — לאנרגיה, הגנה, אהבה, פרנסה או שלווה.</div><div class="pcard-price">₪150</div><button class="pcard-btn" onclick="addToCart('צמיד בריאות',150,this)">🛒 הוסיפי לסל</button></div></div>
+    <div class="pcard" data-cat="course"><div class="pcard-img"><img src="img/course.jpg" onerror="this.style.display='none';this.nextSibling.style.display='flex'" alt=""><div class="pcard-emoji" style="display:none">📚</div><div class="pcard-badge">קורס</div></div><div class="pcard-body"><div class="pcard-cat">קורס</div><div class="pcard-name">קורס מרתק ומקיף ללימוד קריסטלים</div><button class="pcard-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'סגור ▴':'גלי עוד ▾'">גלי עוד ▾</button><div class="pcard-desc">מאת ד"ר גילה גבריאלוב — זיהוי אבנות, שיטות אבחון, ריפוי פרקטי וטיהור אבנים. למטפלים ומתעניינים.</div><div class="pcard-price">₪7,724</div><button class="pcard-btn" onclick="addToCart('קורס לימוד קריסטלים',7724,this)">🛒 הוסיפי לסל</button></div></div>
+  </div></div>
+</div>
+
+<!-- ═══ CART BUTTON ═══ -->
+<button onclick="openCart()" id="cartBtn" style="position:fixed;top:10px;right:12px;z-index:151;background:var(--plum);color:#fff;border:none;cursor:pointer;padding:9px 14px;font-size:.78rem;letter-spacing:.05em;font-family:'Jost',sans-serif;display:flex;align-items:center;gap:.4rem;border-radius:4px">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span id="cartCount" style="background:var(--gold);color:var(--dark);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700">0</span>
+</button>
+
+<!-- HAM BUTTON -->
+<button id="mainHamBtn" onclick="toggleMobMenu()" style="position:fixed;top:0;left:0;width:60px;height:60px;z-index:150;background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px">
+  <div style="width:24px;height:3px;background:#4a2857;border-radius:2px"></div>
+  <div style="width:24px;height:3px;background:#4a2857;border-radius:2px"></div>
+  <div style="width:24px;height:3px;background:#4a2857;border-radius:2px"></div>
+</button>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/972500000000" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══ CART DRAWER ═══ -->
+<div id="cartOverlay" onclick="closeCart()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:2000"></div>
+<div id="cartDrawer" style="position:fixed;top:0;left:0;width:min(400px,95vw);height:100vh;background:#fff;z-index:2001;transform:translateX(-100%);transition:transform .35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column">
+  <div style="padding:1.2rem 1.5rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--plum2)">
+    <button onclick="closeCart()" style="background:rgba(255,255,255,.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem">✕</button>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff">🛒 סל הקניות</div>
+    <div style="width:36px"></div>
+  </div>
+  <div id="cartItems" style="flex:1;overflow-y:auto;padding:1rem 1.5rem"></div>
+  <div style="padding:1.2rem 1.5rem;border-top:2px solid var(--line);background:var(--cream)">
+    <div id="shippingBar" style="margin-bottom:1rem;padding:.8rem 1rem;border-radius:4px;font-size:.78rem;text-align:center;line-height:1.5"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+      <span style="font-size:.78rem;color:var(--muted)">משלוח:</span>
+      <span id="shippingCost" style="font-size:.85rem;color:var(--text)">₪25</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-top:.5rem;border-top:1px solid var(--line)">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--plum2)">סה"כ לתשלום:</span>
+      <span id="cartTotal" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);font-weight:600">₪0</span>
+    </div>
+    <button onclick="openCheckout()" style="width:100%;background:var(--plum);color:#fff;border:none;padding:1.1rem;font-size:.9rem;letter-spacing:.1em;cursor:pointer;font-family:'Jost',sans-serif;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:.6rem">💳 המשך לתשלום</button>
+    <button onclick="checkoutWhatsapp()" style="width:100%;background:none;color:#25d366;border:1.5px solid #25d366;padding:.8rem;font-size:.8rem;cursor:pointer;font-family:'Jost',sans-serif;border-radius:4px">💬 הזמנה דרך וואטסאפ</button>
+    <p style="font-size:.65rem;color:var(--muted);text-align:center;margin-top:.5rem">🔒 SSL מאובטח | Visa · Mastercard · Amex</p>
+  </div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="quizOverlay">
+  <div class="quiz-box">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qProgress" style="width:33%"></div></div>
+    <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    <div id="qContent"></div>
+  </div>
+</div>
+
+<!-- ═══ CHECKOUT ═══ -->
+<div id="checkoutOverlay" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:3000;background:#f5f0f7;overflow-y:auto;color-scheme:light">
+  <div style="background:var(--plum2);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1">
+    <button onclick="closeCheckout()" style="background:rgba(255,255,255,.1);border:none;color:#fff;padding:.5rem 1rem;cursor:pointer;font-family:'Jost',sans-serif;font-size:.78rem;border-radius:4px">← חזרה לסל</button>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff">תשלום מאובטח 🔒</div>
+    <div style="width:80px"></div>
+  </div>
+  <div style="max-width:500px;margin:0 auto;padding:1.5rem">
+    <div style="display:flex;gap:.5rem;margin-bottom:2rem">
+      <div class="co-step active" id="step1-tab">1. פרטים</div>
+      <div style="flex:1;height:2px;background:var(--line);align-self:center"></div>
+      <div class="co-step" id="step2-tab">2. תשלום</div>
+      <div style="flex:1;height:2px;background:var(--line);align-self:center"></div>
+      <div class="co-step" id="step3-tab">3. אישור</div>
+    </div>
+    <!-- Step 1 -->
+    <div id="coStep1">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--plum2);margin-bottom:1.5rem">פרטי משלוח</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem">
+        <div><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">שם פרטי *</label><input id="co-fname" type="text" placeholder="שם פרטי" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;display:block"></div>
+        <div><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">שם משפחה *</label><input id="co-lname" type="text" placeholder="שם משפחה" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;display:block"></div>
+      </div>
+      <div style="margin-bottom:.8rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">אימייל *</label><input id="co-email" type="email" placeholder="your@email.com" dir="ltr" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;display:block"></div>
+      <div style="margin-bottom:.8rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">טלפון *</label><input id="co-phone" type="tel" placeholder="050-0000000" dir="ltr" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;display:block"></div>
+      <div style="margin-bottom:.8rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">כתובת למשלוח *</label><input id="co-address" type="text" placeholder="רחוב, מספר, עיר" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;display:block"></div>
+      <div style="background:#fff;border:1px solid var(--line);padding:1rem;margin-top:1.5rem;border-radius:4px">
+        <div style="font-size:.7rem;letter-spacing:.15em;color:var(--muted);margin-bottom:.8rem;text-transform:uppercase">סיכום הזמנה</div>
+        <div id="co-summary"></div>
+        <div style="border-top:1px solid var(--line);margin-top:.8rem;padding-top:.8rem;display:flex;justify-content:space-between">
+          <span style="font-weight:500;color:var(--text)">סה"כ לתשלום</span>
+          <span id="co-total-display" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-weight:600"></span>
+        </div>
+      </div>
+      <button onclick="goToStep2()" style="width:100%;background:var(--plum);color:#fff;border:none;padding:1.1rem;font-size:.88rem;letter-spacing:.1em;cursor:pointer;font-family:'Jost',sans-serif;border-radius:4px;margin-top:1.2rem">המשך לתשלום →</button>
+    </div>
+    <!-- Step 2 -->
+    <div id="coStep2" style="display:none">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--plum2);margin-bottom:1.5rem">פרטי תשלום</h2>
+      <div style="display:flex;gap:.5rem;margin-bottom:1.2rem;align-items:center">
+        <div style="background:#1a1f71;color:#fff;padding:.3rem .7rem;font-size:.7rem;border-radius:3px;font-weight:700">VISA</div>
+        <div style="background:#eb001b;color:#fff;padding:.3rem .7rem;font-size:.7rem;border-radius:3px;font-weight:700">M/C</div>
+        <div style="background:#006fcf;color:#fff;padding:.3rem .7rem;font-size:.7rem;border-radius:3px;font-weight:700">AMEX</div>
+        <div style="margin-right:auto;font-size:.68rem;color:var(--muted)">🔒 SSL מוצפן</div>
+      </div>
+      <div style="margin-bottom:.8rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">מספר כרטיס</label><div style="position:relative"><input id="co-card" type="tel" placeholder="0000 0000 0000 0000" dir="ltr" maxlength="19" oninput="formatCard(this)" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif;padding-left:3rem"><span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:1.2rem" id="cardIcon">💳</span></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem">
+        <div><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">תוקף</label><input id="co-exp" type="tel" placeholder="MM/YY" dir="ltr" maxlength="5" oninput="formatExp(this)" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif"></div>
+        <div><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">CVV</label><input id="co-cvv" type="tel" placeholder="***" dir="ltr" maxlength="4" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif"></div>
+      </div>
+      <div style="margin-bottom:1.2rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">שם בעל הכרטיס</label><input id="co-cname" type="text" placeholder="כמו שכתוב על הכרטיס" dir="ltr" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:18px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif"></div>
+      <div style="margin-bottom:1.2rem"><label style="display:block;font-size:.68rem;letter-spacing:.15em;color:#c9a84c;margin-bottom:.3rem;text-transform:uppercase">תשלומים</label><select id="co-install" style="background:#000;color:#fff;border:2px solid #c9a84c;border-radius:4px;padding:11px 14px;font-size:16px;width:100%;box-sizing:border-box;outline:none;font-family:Jost,sans-serif"><option value="1">תשלום אחד</option><option value="2">2 תשלומים</option><option value="3">3 תשלומים</option><option value="6">6 תשלומים</option><option value="12">12 תשלומים</option></select></div>
+      <div style="background:rgba(107,63,122,.06);border:1px solid rgba(107,63,122,.15);padding:1rem;border-radius:4px;margin-bottom:1.2rem;font-size:.78rem;color:var(--muted);display:flex;gap:.6rem">🔒 פרטי הכרטיס מוצפנים ב-SSL 256-bit ולא נשמרים.</div>
+      <div style="background:#fff;border:1px solid var(--line);padding:.8rem 1rem;border-radius:4px;margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:.85rem;color:var(--text)">סה"כ לחיוב</span>
+        <span id="co-pay-total" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);font-weight:700"></span>
+      </div>
+      <button onclick="processPayment()" id="payBtn" style="width:100%;background:var(--plum);color:#fff;border:none;padding:1.1rem;font-size:.9rem;letter-spacing:.1em;cursor:pointer;font-family:'Jost',sans-serif;border-radius:4px">🔒 שלמי עכשיו</button>
+      <button onclick="goToStep1()" style="width:100%;background:none;border:none;color:var(--muted);padding:.8rem;cursor:pointer;font-size:.78rem;font-family:'Jost',sans-serif;margin-top:.3rem">← חזרה לפרטים</button>
+    </div>
+    <!-- Step 3 -->
+    <div id="coStep3" style="display:none;text-align:center;padding:3rem 1rem">
+      <div id="coProcessing"><div style="width:60px;height:60px;border:3px solid var(--line);border-top-color:var(--plum);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1.5rem"></div><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--plum2)">מעבד תשלום...</div></div>
+      <div id="coSuccess" style="display:none">
+        <div style="width:70px;height:70px;background:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem">✓</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--plum2);margin-bottom:.5rem">ההזמנה התקבלה!</div>
+        <div id="coSuccessName" style="font-size:.9rem;color:var(--muted);margin-bottom:.3rem"></div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:2rem">אישור נשלח לאימייל שלך</div>
+        <div style="background:var(--cream);border:1px solid var(--line);padding:1rem;border-radius:4px;margin-bottom:1.5rem"><div style="font-size:.65rem;letter-spacing:.2em;color:var(--muted);margin-bottom:.3rem">מספר הזמנה</div><div id="coOrderId" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--plum2);font-weight:600"></div></div>
+        <button onclick="closeCheckout();closeCart();" style="background:var(--gold);color:var(--dark);border:none;padding:.9rem 2.5rem;cursor:pointer;font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.1em;border-radius:4px">חזרה לאתר</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SOUL_DATA = {
+  'sp-crown': {
+    icon:'✨', color:'#c9a84c', bg:'radial-gradient(ellipse at 50% 0%, #2d2400 0%, #1a1400 40%, #0d0a00 100%)',
+    title:'מרכז הכתר', subtitle:'חיבור לנשמה ולתכלית',
+    symbol:'♾', symbolAnim:'spin',
+    particles: {colors:['#c9a84c','#fff5cc','#ffd700'], shape:'star'},
+    intro:'תעצמי עיניים לרגע... 👁️',
+    text:'כשמרכז הכתר פתוח — מרגישות חיבור עמוק למשמעות החיים, לתכלית האישית ולמשהו גדול מאיתנו. תחושה של שלמות מוחלטת, שקט פנימי עמוק, ויידיעה פנימית שהכל בסדר.',
+    detail:'בכל רגע שאת מרגישה ניתוקת, חסרת ערך, "על אוטומט" — מרכז הכתר שלך זועק לתשומת לב. הוא לא שבור, הוא רק ממתין שתחזרי אליו.',
+    symptoms:['תחושת ניתוק ואי-שייכות','חוסר משמעות וריקנות','קושי למצוא מוטיבציה','תחושה ש"זה לא החיים שרציתי"'],
+    healing:['מדיטציה של 5 דקות ביום','שאלות עומק — "מה נותן לי משמעות?"','שהייה בטבע בשקט מוחלט','כתיבה על חזון חיים'],
+    affirmation:'אני מחוברת לתכלית החיים שלי ✨',
+    color2:'#ffd700'
+  },
+  'sp-throat': {
+    icon:'💙', color:'#6bc0e6', bg:'radial-gradient(ellipse at 50% 30%, #0a1e2d 0%, #061520 50%, #030a10 100%)',
+    title:'מרכז הגרון', subtitle:'הקול האמיתי שלך',
+    symbol:'∿', symbolAnim:'wave',
+    particles:{colors:['#6bc0e6','#a0d8ef','#4a9cc0'],shape:'wave'},
+    intro:'הגרון שלך מנסה להגיד משהו... 🌊',
+    text:'הגרון הוא שער הביטוי — המקום שבו האמת הפנימית שלנו יוצאת לעולם. כשאנחנו שותקות את עצמנו שוב ושוב, הגוף מגיב. הגרון זה לא רק קול — זה גבול, זה "לא", זה "אני קיימת".',
+    detail:'כמה פעמים בלעת מילים כי לא רצית להרגיז? כמה פעמים אמרת "בסדר" כשלא היה בסדר? כל בליעה כזו יושבת בגרון ומחכה לשחרור.',
+    symptoms:['אמירת "כן" כשמתכוונת "לא"','כאב גרון חוזר ללא סיבה רפואית','קול שנחנק ברגעים רגשיים','קושי לבקש עזרה'],
+    healing:['כתיבה יומנית ללא צנזורה','שירה — גם בלחש','תרגול "לא" קטן ביום','שיחה כנה עם עצמך במראה'],
+    affirmation:'הקול שלי חשוב ואני ראויה להישמע 💙',
+    color2:'#a0d8ef'
+  },
+  'sp-heart': {
+    icon:'💗', color:'#dc5078', bg:'radial-gradient(ellipse at 50% 40%, #2d0518 0%, #1a0310 50%, #0d0208 100%)',
+    title:'מרכז הלב', subtitle:'אהבה, כאב וחמלה עצמית',
+    symbol:'♡', symbolAnim:'heartbeat',
+    particles:{colors:['#dc5078','#ff8fa8','#b03050'],shape:'heart'},
+    intro:'תשימי יד על הלב... ❤️',
+    text:'הלב הוא הגשר בין הגוף לנשמה — מרכז הכל. כאן שוכנות האהבה הגדולה, האבל העמוק, השמחה הטהורה, והכמיהה לחיבור. לב "כבד" הוא ממשי. הגוף מחזיק רגשות שמחכים.',
+    detail:'לפעמים את מגינה על הלב שלך כי כבר נפצע. זה טבעי. אבל לב שמוגן מדי — גם לא יכול לקבל אהבה. הריפוי מתחיל בהסכמה להיות פגיעה שוב, בבטחה.',
+    symptoms:['קושי לסמוך על אנשים','פחד מנטישה וקרבה','תחושת לב כבד ועצבות עמוקה','קושי לקבל אהבה ורכות'],
+    healing:['חמלה עצמית — לדבר אל עצמך כמו לחברה טובה','טיפול ב"ילדה הפנימית"','כתיבת מכתב אהבה לעצמך','הרשאה לבכות ולעבד'],
+    affirmation:'ליבי פתוח לאהבה ולריפוי 💗',
+    color2:'#ff8fa8'
+  },
+  'sp-solar': {
+    icon:'☀️', color:'#ffd23c', bg:'radial-gradient(ellipse at 50% 40%, #2a2000 0%, #1a1400 50%, #0d0a00 100%)',
+    title:'מקלעת השמש', subtitle:'כוח אישי, גבולות ועצמאות',
+    symbol:'◉', symbolAnim:'pulse',
+    particles:{colors:['#ffd23c','#ffeb8a','#e6b800'],shape:'sun'},
+    intro:'תרגישי את הכוח בבטן... ☀️',
+    text:'כאן יושב הביטחון העצמי, היכולת לשים גבולות, והכוח האישי שלך. המקום שממנו את אומרת "אני יודעת מי אני ומה אני צריכה". כשהוא חזק — את מרגישה יציבה גם בסערה.',
+    detail:'בטן שמתכווצת לפני אתגרים? "פרפרים" שלא עוזבים? תחושת בחילה לפני עימות? הגוף שולח מסר ברור — יש כאן משהו שדורש תשומת לב ועוצמה.',
+    symptoms:['קושי בשמירת גבולות בריאים','ביטחון עצמי נמוך ונטייה להשוואות','תחושת חוסר שליטה על החיים','הסכמה לדברים שמנגדים לערכים'],
+    healing:['תרגול "לא" אחד ביום — בלי התנצלות','הגדרת ערכים ופעולה לפיהם','ספורט שמחבר לגוף וכוח','זיהוי הצלחות קטנות יומיומיות'],
+    affirmation:'יש לי כוח פנימי עצום ☀️',
+    color2:'#ffeb8a'
+  },
+  'sp-belly': {
+    icon:'🔥', color:'#ff8c32', bg:'radial-gradient(ellipse at 50% 50%, #2a1000 0%, #1a0800 50%, #0d0400 100%)',
+    title:'מרכז הבטן', subtitle:'יצירה, תשוקה ואינטואיציה',
+    symbol:'〜', symbolAnim:'flow',
+    particles:{colors:['#ff8c32','#ffb060','#cc5500'],shape:'flame'},
+    intro:'הבטן יודעת לפני הראש... 🔥',
+    text:'מרכז הבטן הוא הבית של הרגש הגולמי, היצירתיות, התשוקה לחיים ויחסים אינטימיים. "לסמוך על הבטן" — לא סתם ביטוי. הבטן מעבדת מידע רגשי שהמח לא תמיד רואה.',
+    detail:'כמה פעמים "הבטן שלך אמרה לא" ואת התעלמת? הרגשות האינטואיטיביים שמגיעים מהבטן הם חכמה עמוקה — לא חרדה, לא פחד, אלא מידע. כדאי להקשיב.',
+    symptoms:['ניתוק מהתשוקה וחוסר ענין','קושי ביחסים קרובים ואינטימיים','חוסר יצירתיות ותחושת שטחיות','התעלמות מהאינטואיציה'],
+    healing:['ריקוד חופשי ותנועה ללא שיפוט','ציור, כתיבה יצירתית','הקשבה פעילה לאינטואיציה','זמן לתשוקות אישיות'],
+    affirmation:'אני מלאה חיות, תשוקה ויצירה 🔥',
+    color2:'#ffb060'
+  },
+  'sp-root': {
+    icon:'🌳', color:'#b43c3c', bg:'radial-gradient(ellipse at 50% 100%, #200000 0%, #150000 50%, #0a0000 100%)',
+    title:'מרכז השורש', subtitle:'ביטחון, בית ויציבות',
+    symbol:'⊕', symbolAnim:'ground',
+    particles:{colors:['#b43c3c','#cc6060','#802020'],shape:'earth'},
+    intro:'תשרשי לרגע... 🌳',
+    text:'השורש הוא היסוד של הכל — תחושת הביטחון, השייכות, והבית בתוך עצמך. כשהשורש יציב, אפשר לצמוח לכל כיוון. כשהוא מטלטל — כל שאר הצ\'אקרות חשות זאת.',
+    detail:'ביטחון אמיתי לא תלוי בנסיבות חיצוניות. הוא בנוי בתוכנו — מהיחסים הראשוניים שלנו עם העולם. אם לא הרגשת בטוחה בילדות, הגוף עדיין מחפש אותה. זה ניתן לריפוי.',
+    symptoms:['חרדת קיום ופחד מעתיד','תחושת חוסר שייכות ובדידות','אי-יציבות רגשית וכלכלית','קושי להישאר נוכחת ברגע הנוכחי'],
+    healing:['הליכה יחפה על אדמה או ביטחיבוש','שגרה יומית קבועה ויציבה','חיבור לגוף דרך נשימה ויוגה','טיפול בטראומות ילדות'],
+    affirmation:'אני יציבה, שייכת ובטוחה 🌳',
+    color2:'#cc6060'
+  },
+};
+
+// ── מודאל חוויה ──
+
+// ── אנימציית עץ יוחסין ──
+function onSoulClick(id) {
+  const data = SOUL_DATA[id];
+  if(!data) return;
+
+  // מצא את מיקום הנקודה
+  const circles = document.querySelectorAll('[onclick="onSoulClick(\'' + id + '\')"]');
+  const circle = circles[0];
+  if(!circle) { openSoulModal(id); return; }
+
+  const svgEl = document.getElementById('soulBody'); if(!svgEl) { openSoulModal(id); return; }
+  const rect = svgEl.getBoundingClientRect();
+  const cx = parseFloat(circle.getAttribute('cx'));
+  const cy = parseFloat(circle.getAttribute('cy'));
+  const scaleX = rect.width / 200;
+  const scaleY = rect.height / 450;
+  const screenX = rect.left + cx * scaleX;
+  const screenY = rect.top + cy * scaleY;
+
+  // צור canvas אנימציה
+  let treeCanvas = document.getElementById('treeAnimCanvas');
+  if(!treeCanvas) {
+    treeCanvas = document.createElement('canvas');
+    treeCanvas.id = 'treeAnimCanvas';
+    treeCanvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:4999;pointer-events:none;';
+    document.body.appendChild(treeCanvas);
+  }
+  treeCanvas.width = window.innerWidth;
+  treeCanvas.height = window.innerHeight;
+  treeCanvas.style.display = 'block';
+  const ctx = treeCanvas.getContext('2d');
+
+  const color = data.color;
+  const branches = data.symptoms.concat(data.healing).slice(0,6);
+  const angles = [-110, -80, -50, -130, -160, 50].map(a => a * Math.PI / 180);
+
+  let progress = 0;
+  let phase = 0; // 0=trunk, 1=branches, 2=leaves, 3=fade
+  const startTime = performance.now();
+
+  function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1,3),16);
+    const g = parseInt(hex.slice(3,5),16);
+    const b = parseInt(hex.slice(5,7),16);
+    return `${r},${g},${b}`;
+  }
+  const rgb = hexToRgb(color);
+
+  function drawTree(now) {
+    const elapsed = now - startTime;
+    ctx.clearRect(0, 0, treeCanvas.width, treeCanvas.height);
+
+    const totalDur = 1600;
+    const t = Math.min(elapsed / totalDur, 1);
+
+    // חלקיקים זוהרים
+    if(t < 0.8) {
+      for(let i=0; i<6; i++) {
+        const pAngle = (i/6)*Math.PI*2 + elapsed*0.003;
+        const dist = 30 + Math.sin(elapsed*0.01+i)*15;
+        const px = screenX + Math.cos(pAngle)*dist;
+        const py = screenY + Math.sin(pAngle)*dist;
+        ctx.beginPath();
+        ctx.arc(px, py, 2+Math.sin(elapsed*0.008+i)*1.5, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(${rgb},${0.8 - t*0.5})`;
+        ctx.fill();
+      }
+    }
+
+    // גזע — קו מהנקודה למרכז
+    const trunkEnd = Math.min(t * 3, 1);
+    if(trunkEnd > 0) {
+      const midY = screenY - 60 * trunkEnd;
+      ctx.beginPath();
+      ctx.moveTo(screenX, screenY);
+      ctx.lineTo(screenX, midY);
+      ctx.strokeStyle = `rgba(${rgb},${0.9 - t*0.3})`;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // ענפים
+      const branchT = Math.max(0, Math.min((t - 0.25) * 2.5, 1));
+      if(branchT > 0) {
+        const branchLen = 90;
+        branches.forEach((label, i) => {
+          const angle = angles[i] || (i * Math.PI / 3);
+          const bx = screenX + Math.cos(angle) * branchLen * branchT;
+          const by = midY + Math.sin(angle) * branchLen * branchT;
+
+          // ענף
+          ctx.beginPath();
+          ctx.moveTo(screenX, midY);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = `rgba(${rgb},${0.7 - t*0.2})`;
+          ctx.lineWidth = 1.5;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 8;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // נקודה בקצה
+          if(branchT > 0.6) {
+            const leafT = (branchT - 0.6) / 0.4;
+            ctx.beginPath();
+            ctx.arc(bx, by, 5 * leafT, 0, Math.PI*2);
+            ctx.fillStyle = `rgba(${rgb},${0.8 * leafT})`;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // טקסט
+            if(leafT > 0.7) {
+              ctx.font = `${Math.round(11 * leafT)}px Jost, sans-serif`;
+              ctx.fillStyle = `rgba(255,255,255,${0.85 * leafT})`;
+              ctx.textAlign = bx < screenX ? 'right' : 'left';
+              const shortLabel = label.length > 16 ? label.slice(0,14) + '...' : label;
+              const textX = bx < screenX ? bx - 8 : bx + 8;
+              ctx.fillText(shortLabel, textX, by + 4);
+            }
+          }
+        });
+
+        // נקודה מרכזית
+        ctx.beginPath();
+        ctx.arc(screenX, midY, 6, 0, Math.PI*2);
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // נקודת מקור — דופק
+    const pulse = 1 + 0.3 * Math.sin(elapsed * 0.015);
+    ctx.beginPath();
+    ctx.arc(screenX, screenY, 10 * pulse, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(${rgb},0.4)`;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(screenX, screenY, 5, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 20;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if(t < 1) {
+      requestAnimationFrame(drawTree);
+    } else {
+      // fade out ואז פתח מודאל
+      let fadeProgress = 0;
+      function fadeOut(now2) {
+        fadeProgress += 0.06;
+        ctx.globalAlpha = Math.max(0, 1 - fadeProgress);
+        ctx.clearRect(0, 0, treeCanvas.width, treeCanvas.height);
+        if(fadeProgress < 1) {
+          requestAnimationFrame(fadeOut);
+        } else {
+          ctx.globalAlpha = 1;
+          treeCanvas.style.display = 'none';
+          openSoulModal(id);
+        }
+      }
+      requestAnimationFrame(fadeOut);
+    }
+  }
+
+  requestAnimationFrame(drawTree);
+}
+
+function openSoulModal(id) {
+  const data = SOUL_DATA[id];
+  if(!data) return;
+
+  const overlay = document.getElementById('soulModalOverlay');
+  if(!overlay) return;
+  overlay.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+
+  const setText = (elId, val) => { const el = document.getElementById(elId); if(el) el.textContent = val; };
+  const setHTML = (elId, val) => { const el = document.getElementById(elId); if(el) el.innerHTML = val; };
+  const setStyle = (elId, prop, val) => { const el = document.getElementById(elId); if(el) el.style[prop] = val; };
+
+  setStyle('sm-bg', 'background', data.bg);
+  setText('sm-symbol', data.symbol);
+  setStyle('sm-symbol', 'color', data.color);
+  setText('sm-icon', data.icon);
+  setText('sm-intro', data.intro || '');
+  setText('sm-title', data.title);
+  setStyle('sm-title', 'color', data.color);
+  setText('sm-subtitle', data.subtitle);
+  setText('sm-text', data.text);
+  setText('sm-detail', data.detail);
+  setStyle('sm-detail', 'borderColor', data.color + '80');
+  setStyle('sm-line', 'background', 'linear-gradient(90deg, transparent, ' + data.color + ', transparent)');
+  setText('sm-affirmation', data.affirmation);
+  setStyle('sm-affirmation', 'borderColor', data.color + '60');
+  setStyle('sm-affirmation', 'color', data.color);
+  setStyle('sm-cta', 'background', data.color + '22');
+  setStyle('sm-cta', 'borderColor', data.color + '50');
+
+  if(data.symptoms) setHTML('sm-symptoms', data.symptoms.map(s =>
+    '<div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.6rem;"><span style="color:' + data.color + ';flex-shrink:0;margin-top:0.15rem;">◈</span><span>' + s + '</span></div>'
+  ).join(''));
+
+  if(data.healing) setHTML('sm-healing', data.healing.map(h =>
+    '<div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.6rem;"><span style="color:' + data.color + ';flex-shrink:0;margin-top:0.15rem;">✦</span><span>' + h + '</span></div>'
+  ).join(''));
+
+  overlay.scrollTop = 0;
+  overlay.style.opacity = '0';
+  overlay.style.transition = 'opacity 0.4s ease';
+  requestAnimationFrame(() => { overlay.style.opacity = '1'; });
+  try { startModalParticles(data.color, data.color2 || data.color); } catch(e) {}
+}
+
+function closeSoulModal() {
+  const overlay = document.getElementById('soulModalOverlay');
+  overlay.style.opacity = '0';
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+    cancelAnimationFrame(modalAnimFrame);
+  }, 400);
+}
+
+let modalAnimFrame;
+function startModalParticles(color) {
+  const canvas = document.getElementById('soulModalCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  cancelAnimationFrame(modalAnimFrame);
+  
+  const pts = Array.from({length:80}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2+0.3,
+    vx: (Math.random()-.5)*.4,
+    vy: -Math.random()*.6-.1,
+    op: Math.random()*.4+.05,
+  }));
+  
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.y<-5){p.y=canvas.height+5;p.x=Math.random()*canvas.width;}
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = color + Math.floor(p.op*255).toString(16).padStart(2,'0');
+      ctx.fill();
+    });
+    modalAnimFrame = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+
+// פרטיקלים
+
+window.addEventListener('load', function() {
+
+const soulCanvas2 = document.getElementById('soulCanvas');
+const soulCtx = soulCanvas2 ? soulCanvas2.getContext('2d') : null;
+let soulParticles2 = [];
+
+function resizeSoulCanvas() {
+  const section = document.getElementById('soul-map');
+  if(!soulCanvas2 || !section) return;
+  soulCanvas2.width = section.offsetWidth;
+  soulCanvas2.height = section.offsetHeight;
+}
+if(soulCanvas2) resizeSoulCanvas();
+window.addEventListener('resize', resizeSoulCanvas);
+
+function spawnParticlesAt(x, y, color) {
+  const section = document.getElementById('soul-map');
+  if(!section) return;
+  const rect = section.getBoundingClientRect();
+  const lx = x - rect.left;
+  const ly = y - rect.top;
+  for(let i=0; i<30; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3 + 1;
+    soulParticles2.push({
+      x: lx, y: ly,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed - 1,
+      r: Math.random()*3+1,
+      life: 1,
+      decay: Math.random()*0.02+0.015,
+      color: color,
+    });
+  }
+}
+
+function drawSoulParticles() {
+  if(!soulCtx || !soulCanvas2) return;
+  soulCtx.clearRect(0, 0, soulCanvas2.width, soulCanvas2.height);
+  soulParticles2 = soulParticles2.filter(p => p.life > 0);
+  soulParticles2.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.05;
+    p.life -= p.decay;
+    soulCtx.beginPath();
+    soulCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    soulCtx.fillStyle = p.color + Math.floor(p.life*255).toString(16).padStart(2,'0');
+    soulCtx.fill();
+  });
+  requestAnimationFrame(drawSoulParticles);
+}
+drawSoulParticles();
+
+});
+
+</script>
+<script>
+
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+function submitContactForm(ev) {
+  const name = document.getElementById('contact_name')?.value?.trim();
+  const phone = document.getElementById('contact_phone')?.value?.trim();
+  const treatment = document.getElementById('contact_treatment')?.value;
+  const msg = document.getElementById('contact_msg')?.value?.trim();
+  if(!name) { alert('נא למלא שם מלא'); return; }
+  if(!phone) { alert('נא למלא טלפון'); return; }
+  sendEmailLead(name, phone, 'טופס קשר — ' + (treatment||'') + (msg?' | '+msg:''));
+  const btn = (ev && ev.target) || (typeof event !== 'undefined' ? event.target : null);
+  if(btn) {
+    btn.textContent = '✓ נשלח! נחזור אליך בהקדם 🤍';
+    btn.style.background = '#4a2857';
+    btn.disabled = true;
+  }
+}
+
+var _qo = document.getElementById('quizOverlay'); if(_qo) _qo.addEventListener('click', function(e){ if(e.target===this) closeQuiz(); });
+
+function setQ(pct, html) {
+  document.getElementById('qProgress').style.width = pct + '%';
+  document.getElementById('qContent').innerHTML = html;
+}
+
+const qHeader = (step, title) => `
+  <div style="padding:2.5rem 2rem 2rem;text-align:center;background:linear-gradient(180deg,#ede5f2,#fdf9ff);">
+    <div style="font-family:Jost,sans-serif;font-size:0.62rem;letter-spacing:0.35em;color:#c9a84c;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;justify-content:center;gap:0.6rem;"><span style="display:inline-block;width:20px;height:1px;background:#c9a84c;"></span>שלב ${step} מתוך 3<span style="display:inline-block;width:20px;height:1px;background:#c9a84c;"></span></div>
+    <h2 style="font-family:Cormorant Garamond,serif;font-size:1.9rem;font-weight:300;color:#1e1025;">${title}</h2>
+  </div>`;
+
+const qOpt = (icon, text, sub, oc) => `
+  <div onclick="${oc}" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid rgba(107,63,122,0.18);background:#fdf9ff;margin-bottom:0.55rem;cursor:pointer;font-family:Jost,sans-serif;transition:all 0.2s;border-right:3px solid transparent;" onmouseover="this.style.background='#f5f0f7';this.style.borderRightColor='#c9a84c'" onmouseout="this.style.background='#fdf9ff';this.style.borderRightColor='transparent'">
+    <span style="font-size:1.5rem;flex-shrink:0;">${icon}</span>
+    <div style="flex:1;">
+      <div style="font-family:Cormorant Garamond,serif;font-size:1.1rem;color:#1e1025;">${text}</div>
+      <div style="font-size:0.9rem;color:#7a5a8a;margin-top:0.15rem;">${sub}</div>
+    </div>
+    <span style="color:#c9a84c;font-size:0.8rem;">←</span>
+  </div>`;
+
+let qState = {};
+
+function renderQ2() {
+  setQ(66, qHeader('2', 'איך את <em style="font-style:italic;color:#6b3f7a">מעדיפה</em> לעבוד?') + `
+  <div style="padding:1.2rem 1.5rem 2rem;">
+    ${qOpt('💎','בגוף ובאנרגיה','עבודה עם תחושות פיזיות ואנרגטיות',"qState.style='body';renderQ3()")}
+    ${qOpt('🌀','לעומק בתת-מודע','צלילה לשורשים העמוקים',"qState.style='deep';renderQ3()")}
+    ${qOpt('🃏','בדרך יצירתית','דרך תמונות, סמלים וקלפים',"qState.style='creative';renderQ3()")}
+    ${qOpt('🧠','בכלים מעשיים','טכניקות ברורות שאפשר לתרגל',"qState.style='practical';renderQ3()")}
+  </div>`);
+}
+
+function renderQ3() {
+  setQ(100, qHeader('3', '<em style="font-style:italic;color:#6b3f7a">הטיפול</em> שלך') + getRecommendation());
+}
+
+function getRecommendation() {
+  const recs = {
+    'body':     { name:'אבני החושן', icon:'💎', why:'את עובדת הכי טוב דרך הגוף והאנרגיה. אבני החושן יאזנו אותך מבפנים ויפתחו חסמים שלא ידעת שקיימים.' },
+    'deep':     { name:'תרפיית המימדים', icon:'🌀', why:'את מוכנה לצלול עמוק. תרפיית המימדים תגיע בדיוק לשורש ותשחרר דפוסים ישנים.' },
+    'creative': { name:'טיפול בקלפים', icon:'🃏', why:'הגישה האינטואיטיבית שלך תפרח עם קלפי הטיפול — מראה עמוקה לנשמה.' },
+    'practical':{ name:'טיפול ב-NLP', icon:'🧠', why:'את אוהבת כלים ברורים. NLP ייתן לך טכניקות שעובדות מהר ומשנות את החיים.' },
+  };
+  const r = recs[qState.style] || recs['deep'];
+  return `
+  <div style="padding:1.5rem;">
+    <div style="background:linear-gradient(135deg,#f5f0f7,#ede5f2);border:1px solid rgba(107,63,122,0.2);padding:2rem;margin-bottom:1.5rem;text-align:center;">
+      <div style="font-size:3.5rem;margin-bottom:1rem;">${r.icon}</div>
+      <div style="font-size:0.65rem;letter-spacing:0.25em;color:#c9a84c;text-transform:uppercase;margin-bottom:0.5rem;">ההמלצה שלנו עבורך</div>
+      <div style="font-family:Cormorant Garamond,serif;font-size:1.6rem;font-weight:400;color:#1e1025;margin-bottom:0.8rem;">${r.name}</div>
+      <div style="font-size:0.85rem;color:#7a5a8a;line-height:1.75;">${r.why}</div>
+    </div>
+    <div style="font-family:Cormorant Garamond,serif;font-size:1.1rem;font-weight:300;color:#3d2050;margin-bottom:1.2rem;text-align:center;">השאירי פרטים ונתאם שיחת היכרות חינמית 🤍</div>
+    <div style="display:flex;flex-direction:column;gap:0.8rem;">
+      <input type="text" id="q_name" placeholder="שם מלא" style="background:#fff;border:1.5px solid #6b3f7a;padding:0.9rem 1rem;font-family:Jost,sans-serif;font-size:0.9rem;color:#1e1025;outline:none;width:100%;">
+      <input type="tel" id="q_phone" placeholder="מספר טלפון" style="background:#fff;border:1.5px solid #6b3f7a;padding:0.9rem 1rem;font-family:Jost,sans-serif;font-size:0.9rem;color:#1e1025;outline:none;width:100%;">
+      <input type="email" id="q_email" placeholder="אימייל (אופציונלי)" style="background:#fff;border:1px solid rgba(107,63,122,0.3);padding:0.9rem 1rem;font-family:Jost,sans-serif;font-size:0.9rem;color:#1e1025;outline:none;width:100%;font-style:italic;">
+      <button onclick="submitQuiz()" style="background:#6b3f7a;color:#f5f0f7;border:none;padding:1.2rem;font-family:Jost,sans-serif;font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;width:100%;transition:background 0.25s;" onmouseover="this.style.background='#4a2857'" onmouseout="this.style.background='#6b3f7a'">שלחי ← נתראה בקרוב</button>
+    </div>
+  </div>`;
+}
+
+
+function sendEmailLead(name, phone, source, email) {
+  if(!name || !phone || phone.length < 9) return;
+  try {
+    emailjs.send('service_szaqx49', 'template_6f84sub', {
+      from_name: name,
+      phone: phone,
+      source: source,
+      email: email || 'לא סופק',
+      name: name,
+      message: 'שם: ' + name + ' | טלפון: ' + phone + ' | מייל: ' + (email||'לא סופק') + ' | מקור: ' + source
+    });
+  } catch(e) {
+    console.log('emailjs error:', e);
+  }
+}
+
+
+function toggleSvcInfo(id) {
+  const panel = document.getElementById(id);
+  if(!panel) return;
+  const isOpen = panel.classList.contains('open');
+  document.querySelectorAll('.svc-info-panel').forEach(p => {
+    p.classList.remove('open');
+    if(p.previousElementSibling) p.previousElementSibling.classList.remove('active');
+  });
+  if(!isOpen) {
+    panel.classList.add('open');
+    if(panel.previousElementSibling) panel.previousElementSibling.classList.add('active');
+  }
+}
+
+
+
+const AFFIRMATIONS = [
+  'את שלמה בדיוק כפי שאת.',
+  'הרגשות שלך תקפים וחשובים.',
+  'את ראויה לאהבה ולריפוי.',
+  'כל צעד קטן הוא התקדמות.',
+  'המרחב הפנימי שלך הוא בית בטוח.',
+  'יש לך את הכוח לרפא את עצמך.',
+  'אין צורך למהר — הכל בזמן שלך.',
+  'את לא לבד במסע הזה.',
+  'הרגישות שלך היא כוח, לא חולשה.',
+  'יום חדש — הזדמנות חדשה לצמוח.',
+];
+
+let quietAnim, breathAnim, affirmIdx = 0;
+let particles = [];
+
+function openQuiet() {
+  document.getElementById('quietOverlay').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  affirmIdx = Math.floor(Math.random() * AFFIRMATIONS.length);
+  updateAffirmation(true);
+  buildDots();
+  startBreath();
+  startParticles();
+}
+
+function closeQuiet() {
+  document.getElementById('quietOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+  cancelAnimationFrame(quietAnim);
+  clearInterval(breathAnim);
+}
+
+function updateAffirmation(instant) {
+  const el = document.getElementById('affirmationText');
+  if(!instant) el.style.opacity = '0';
+  setTimeout(() => {
+    el.textContent = '״' + AFFIRMATIONS[affirmIdx] + '״';
+    el.style.opacity = '1';
+  }, instant ? 0 : 400);
+  document.querySelectorAll('.adot').forEach((d,i) => {
+    d.classList.toggle('active', i === affirmIdx);
+  });
+}
+
+function buildDots() {
+  const c = document.getElementById('affirmDots');
+  c.innerHTML = AFFIRMATIONS.map((_, i) =>
+    `<div class="adot${i===affirmIdx?' active':''}" onclick="goAffirm(${i})"></div>`
+  ).join('');
+}
+
+function goAffirm(i) { affirmIdx = i; updateAffirmation(false); buildDots(); }
+function nextAffirmation() { affirmIdx = (affirmIdx+1) % AFFIRMATIONS.length; updateAffirmation(false); buildDots(); }
+function prevAffirmation() { affirmIdx = (affirmIdx-1+AFFIRMATIONS.length) % AFFIRMATIONS.length; updateAffirmation(false); buildDots(); }
+
+// ── נשימה מודרכת ──
+const breathPhases = [
+  { text:'נשמי', instruction:'שאפי לאט... 4 שניות', dur:4000 },
+  { text:'החזיקי', instruction:'החזיקי את הנשימה... 4 שניות', dur:4000 },
+  { text:'נשפי', instruction:'נשפי לאט... 6 שניות', dur:6000 },
+  { text:'המתיני', instruction:'המתיני... 2 שניות', dur:2000 },
+];
+let phaseIdx = 0;
+
+function startBreath() {
+  runBreathPhase();
+}
+
+function runBreathPhase() {
+  const phase = breathPhases[phaseIdx];
+  document.getElementById('breathText').textContent = phase.text;
+  document.getElementById('breathInstruction').textContent = phase.instruction;
+  breathAnim = setTimeout(() => {
+    phaseIdx = (phaseIdx+1) % breathPhases.length;
+    runBreathPhase();
+  }, phase.dur);
+}
+
+// ── חלקיקים ──
+function startParticles() {
+  const canvas = document.getElementById('quietCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  particles = Array.from({length:60}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2 + 0.5,
+    vx: (Math.random()-0.5) * 0.3,
+    vy: -Math.random() * 0.5 - 0.1,
+    opacity: Math.random() * 0.5 + 0.1,
+    color: Math.random() > 0.5 ? '201,168,76' : '107,63,122',
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+      if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.color},${p.opacity})`;
+      ctx.fill();
+    });
+    quietAnim = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+
+</script>
+
+
+</body>
+</html>
